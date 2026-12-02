@@ -1228,11 +1228,11 @@ function sfx(k){
 $("#skyBtn").onclick = e => { e.stopPropagation(); const m = $("#skyMenu"); m.hidden = !m.hidden; if (!m.hidden) skyMenu(); };
 addEventListener("click", e => { if (!e.target.closest("#skyMenu")) $("#skyMenu").hidden = true; });
 const SONGS = [
-  { src: "music/s1.m4a", t: "Unutama Beni", a: "Esmeray" },
-  { src: "music/s2.m4a", t: "Gençlik Başımda Duman", a: "Güzin ile Baha" },
-  { src: "music/s3.m4a", t: "Stronger Than Me", a: "Amy Winehouse" },
-  { src: "music/s4.m4a", t: "What Is It About Men", a: "Amy Winehouse" },
-  { src: "music/s5.m4a", t: "Paparazzi", a: "Lady Gaga" }
+  { src: "music/s1.mp3", t: "Unutama Beni", a: "Esmeray" },
+  { src: "music/s2.mp3", t: "Gençlik Başımda Duman", a: "Güzin ile Baha" },
+  { src: "music/s3.mp3", t: "Stronger Than Me", a: "Amy Winehouse" },
+  { src: "music/s4.mp3", t: "What Is It About Men", a: "Amy Winehouse" },
+  { src: "music/s5.mp3", t: "Paparazzi", a: "Lady Gaga" }
 ];
 const MUS = new Audio(); MUS.preload = "none"; MUS.volume = .55; let SONG = -1;
 function playSong(k){ SONG = (k + SONGS.length) % SONGS.length; MUS.src = SONGS[SONG].src; MUSIC_ON = true; MUTED = false; $("#mute").textContent = "♪"; MUS.play().catch(() => {}); try { toast("♪ " + SONGS[SONG].t + " · " + SONGS[SONG].a); } catch(e){} document.querySelectorAll(".stk.song").forEach(e => e.classList.toggle("playing", +e.dataset.song === SONG)); }
