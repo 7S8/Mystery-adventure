@@ -21,8 +21,8 @@ const CONFIG = {
   name: "Berkay",
   age: 22,
   fakeAge: 19,
-  locked: false,
-  unlockAt: "",
+  locked: true,
+  unlockAt: "2026-12-03T00:00:00",
   from: "Sakina",
   language: "",            // "en", "tr" or "de" to force one. "" = he can choose.
 
@@ -3387,7 +3387,7 @@ const decorate = () => document.querySelectorAll(".cta").forEach(b => { if (!b.q
 new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true }); decorate();
 /* ================= BOOT ================= */
 applyLang();
-if (TESTING || left() <= 0) show("guess");
+if (TESTING || params.has("test") || left() <= 0) show("guess");
 else { show("lock"); tick(); cdTimer = setInterval(tick, 1000); }
 
 /* stars behind every game intro */
