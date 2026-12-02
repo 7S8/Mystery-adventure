@@ -1234,6 +1234,23 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 .stk.achS{width:clamp(100px,28vw,124px);background:none!important;padding:0!important;filter:drop-shadow(0 5px 7px rgba(0,0,0,.45))}
 .stk.achS svg{display:block;width:100%;height:auto;overflow:visible}
 @media (min-width:760px){.stk.achS{width:150px}}
+
+/* achievement postage stamps */
+.stk.achT{width:clamp(100px,28vw,128px);padding:7px!important;background:#fbf6ea!important;-webkit-mask:radial-gradient(circle 3.6px at 3.6px 3.6px,transparent 98%,#000) -3.6px -3.6px/10px 10px;mask:radial-gradient(circle 3.6px at 3.6px 3.6px,transparent 98%,#000) -3.6px -3.6px/10px 10px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.stk.achT .atIn{background:var(--tint);border:1.5px solid #14295a;padding:4px 5px 5px;text-align:center;box-shadow:inset 0 0 0 2px var(--tint),inset 0 0 0 3px rgba(20,41,90,.35)}
+.stk.achT .atTop{display:flex;justify-content:space-between;align-items:center;font:700 .62rem 'Playfair Display',Georgia,serif;color:#14295a;padding:0 2px}
+.stk.achT .atTop span{color:#c0392b;letter-spacing:.08em}
+.stk.achT img{display:block;width:78%;aspect-ratio:1;object-fit:contain;margin:2px auto 1px}
+.stk.achT em{display:block;font:italic 700 .7rem/1.12 'Playfair Display',Georgia,serif;color:#14295a}
+.stk.achT small{display:block;margin-top:2px;font:600 .45rem 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#6b7896}
+@media (min-width:760px){.stk.achT{width:150px}.stk.achT em{font-size:.82rem}}
+.stk.achT{padding:11px 11px 8px!important;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle,transparent 3px,#000 3.4px) -5px -5px/10px 10px!important;mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle,transparent 3px,#000 3.4px) -5px -5px/10px 10px!important}
+.stk.achT em{font:italic 700 11px/1.15 'Playfair Display',Georgia,serif!important;margin:0!important;padding:0!important}
+.stk.achT small{font:600 7px/1.2 'Space Mono',monospace!important;letter-spacing:.14em!important;white-space:nowrap}
+.stk.achT .atTop{font:700 10px/1.2 'Playfair Display',Georgia,serif!important}
+.stk.achT img{width:88%!important;margin:3px auto!important}
+@media (min-width:760px){.stk.achT em{font-size:13px!important}}
+.stk.achT small{font-size:6.2px!important;letter-spacing:.05em!important}
 </style>
 </head>
 <body>
@@ -3051,7 +3068,8 @@ function buildBoard(el){
   let nk = 0;
   for (const k of ["achievements", "loves", "most"]) for (const it of A[k].items){
     if (k === "achievements"){ const ACH = ["exam", "labs", "sober", "city", "home", "countries"], n = A.achievements.items.indexOf(it), src = `art/ach/${ACH[n]}.webp`, nm = pick(it.text);
-      st.push({ html: `<div class="stk achS" data-img="${src}" data-z="${esc(nm)}">${achSVG(n, nm)}</div>` }); continue; }
+      const IC = ["f20", "g33", "f18", "f07", "f01", "f06"][n], TINT = ["#e9eef8", "#f3e9dc", "#e6f0f2", "#eef0f6", "#f4ece2", "#e9f0e8"][n];
+      st.push({ html: `<div class="stk achT" data-img="${src}" data-z="${esc(nm)}"><div class="atIn" style="--tint:${TINT}"><div class="atTop"><b>${22 + n * 3}¢</b><span>XXII</span></div><img src="art/stk/${IC}.webp" alt="" draggable="false"><em>${esc(nm)}</em><small>Captain's post</small></div></div>` }); continue; }
     const src = it.photo || (it.photos && it.photos[0]);
     if (it.style === "herb"){ st.push({ html: `<div class="stk herb" data-img="${esc(src)}" data-z="${esc(pick(it.text))}"><div class="hph"><img src="${esc(src)}" alt="" draggable="false"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div><div class="hl"><small>${t("fav_flower")}</small><span>${esc(pick(it.text))}</span><em>Myosotis</em></div></div>` }); continue; }
     if (it.style === "neon"){ st.push({ html: `<div class="stk neonS" data-z="${esc(pick(it.text))}"${src ? ` data-img="${esc(src)}"` : ""}>${src ? `<div class="nph"><img src="${esc(src)}" alt="" draggable="false"><i class="nheart"></i></div>` : ""}<div class="neon"><b>${esc(pick(it.text))}</b><small>★ BANGKOK ★</small></div></div>` }); continue; }
