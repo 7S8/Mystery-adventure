@@ -126,9 +126,9 @@ const CONFIG = {
       de: "Na, schau mal, wer 22 geworden ist! Und du bist jetzt nicht mehr 19, also hör auf zu träumen!!!!\n\nIch bin wirklich so dankbar, dass du in mein Leben gekommen bist. Ich glaube, dir ist gar nicht klar, wie viel mir deine Anwesenheit bedeutet und wie viel Licht du in mein Leben gebracht hast. Es ist schon komisch, wie manche Menschen ganz unerwartet in unser Leben treten und dann zu so einem wichtigen Teil davon werden. Ich bin wirklich froh, dass du einer von ihnen bist.",
     },
     wish: {
-      en: "I hope life treats you kindly and gives you everything your heart wishes for. I wish that all your dreams come true, that you get to experience everything you've ever dreamed of, and that you never lose the courage to go after what you truly want. May you always find reasons to smile, people who make you feel appreciated, and moments that make life feel beautiful.\n\nAnd I hope you never stop travelling. May you keep collecting new places and new stories, until you've stood in every country you've ever dreamed of seeing.\n\nI'm wishing you the happiest 22nd birthday and many, many wonderful years ahead. You deserve all the good things this world has to offer.",
-      tr: "Umarım hayat sana hep iyi davranır ve kalbinin istediği her şeyi verir. Bütün hayallerinin gerçekleşmesini, hayalini kurduğun her şeyi yaşamanı ve gerçekten istediğin şeylerin peşinden gitme cesaretini asla kaybetmemeni diliyorum. Her zaman gülmek için sebepler, seni değerli hissettiren insanlar ve hayatı güzel kılan anlar bulman dileğiyle.\n\nVe umarım gezmeyi hiç bırakmazsın. Yeni yerler ve yeni hikâyeler biriktirmeye devam et; ta ki hayalini kurduğun her ülkeye ayak basana kadar.\n\nSana en mutlu 22. yaş gününü ve önünde nice, nice güzel yıllar diliyorum. Bu dünyanın sunabileceği bütün güzellikleri hak ediyorsun.",
-      de: "Ich hoffe, das Leben ist gut zu dir und schenkt dir alles, was dein Herz sich wünscht. Ich wünsche dir, dass all deine Träume wahr werden, dass du alles erleben darfst, wovon du je geträumt hast, und dass du nie den Mut verlierst, dem nachzugehen, was du wirklich willst. Mögest du immer Gründe zum Lächeln finden, Menschen, bei denen du dich wertgeschätzt fühlst, und Momente, die das Leben schön machen.\n\nUnd ich hoffe, du hörst nie auf zu reisen. Sammle immer weiter neue Orte und neue Geschichten, bis du in jedem Land gestanden hast, von dem du je geträumt hast.\n\nIch wünsche dir den glücklichsten 22. Geburtstag und noch viele, viele wundervolle Jahre. Du verdienst all das Gute, was diese Welt zu bieten hat.",
+      en: "I hope life treats you kindly and gives you everything your heart wishes for. I wish that all your dreams come true, that you get to experience everything you've ever dreamed of, and that you never lose the courage to go after what you truly want. May you always find reasons to smile, people who make you feel appreciated, and moments that make life feel beautiful.\n\nAnd I hope you never stop travelling. May you keep collecting new places and new stories, until you've stood in every country you've ever dreamed of seeing.\n\nI'm wishing you the happiest 22nd birthday and many, many wonderful years ahead. You deserve all the good things this world has to offer.\n\nHappy birthday to you and to your father!",
+      tr: "Umarım hayat sana hep iyi davranır ve kalbinin istediği her şeyi verir. Bütün hayallerinin gerçekleşmesini, hayalini kurduğun her şeyi yaşamanı ve gerçekten istediğin şeylerin peşinden gitme cesaretini asla kaybetmemeni diliyorum. Her zaman gülmek için sebepler, seni değerli hissettiren insanlar ve hayatı güzel kılan anlar bulman dileğiyle.\n\nVe umarım gezmeyi hiç bırakmazsın. Yeni yerler ve yeni hikâyeler biriktirmeye devam et; ta ki hayalini kurduğun her ülkeye ayak basana kadar.\n\nSana en mutlu 22. yaş gününü ve önünde nice, nice güzel yıllar diliyorum. Bu dünyanın sunabileceği bütün güzellikleri hak ediyorsun.\n\nSana ve babana nice mutlu yıllar!",
+      de: "Ich hoffe, das Leben ist gut zu dir und schenkt dir alles, was dein Herz sich wünscht. Ich wünsche dir, dass all deine Träume wahr werden, dass du alles erleben darfst, wovon du je geträumt hast, und dass du nie den Mut verlierst, dem nachzugehen, was du wirklich willst. Mögest du immer Gründe zum Lächeln finden, Menschen, bei denen du dich wertgeschätzt fühlst, und Momente, die das Leben schön machen.\n\nUnd ich hoffe, du hörst nie auf zu reisen. Sammle immer weiter neue Orte und neue Geschichten, bis du in jedem Land gestanden hast, von dem du je geträumt hast.\n\nIch wünsche dir den glücklichsten 22. Geburtstag und noch viele, viele wundervolle Jahre. Du verdienst all das Gute, was diese Welt zu bieten hat.\n\nAlles Gute zum Geburtstag dir und deinem Vater!",
     },
     photo: ""
   }
@@ -1376,6 +1376,25 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 @media (min-width:760px){.stk.bnote span{font-size:.6rem!important}}
 .stk.postage span{white-space:normal!important;line-height:1.1!important}
 .stk.postage small{white-space:nowrap!important;letter-spacing:.12em!important}
+
+/* letter envelopes */
+.stk.env{width:clamp(108px,30vw,150px);padding:0!important;background:none!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.stk.env .envB{position:relative;aspect-ratio:1.45/1;background:linear-gradient(160deg,#fbf6ea,#efe3c8);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px 9%;box-shadow:inset 0 0 0 1px rgba(150,120,70,.35)}
+.stk.env .envB::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top right,#f3e8cf 49.5%,transparent 50.5%) left/50.5% 100% no-repeat,linear-gradient(to top left,#f3e8cf 49.5%,transparent 50.5%) right/50.5% 100% no-repeat;filter:drop-shadow(0 -1px 0 rgba(150,120,70,.3))}
+.stk.env .envF{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#e9dabb,#f6ecd6);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.stk.env .envS{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b6fd8,#14295a);box-shadow:0 0 0 2px rgba(224,184,96,.9),0 2px 3px rgba(0,0,0,.4);color:#f6e2a8;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;z-index:2}
+.stk.env b{position:relative;z-index:1;font:400 clamp(.95rem,3.8vw,1.2rem)/1 'Pinyon Script',cursive;color:#14295a;white-space:nowrap}
+.stk.env em{position:relative;z-index:1;font:italic 600 clamp(.5rem,2vw,.62rem)/1 'Cormorant Garamond',serif;color:#8a6a3a;margin-top:3px;letter-spacing:.04em}
+.stk.env .envL{position:absolute;left:-14%;top:-18%;width:46%;pointer-events:none}
+.stk.env .envR{position:absolute;right:-12%;bottom:-16%;width:40%;pointer-events:none}
+@media (min-width:760px){.stk.env{width:170px}}
+.stk.env .envB{aspect-ratio:1.25/1!important;padding-bottom:7%!important}
+.stk.env .envF{height:46%!important}
+.stk.env .envS{top:38%!important;width:22px!important;height:22px!important;font-size:9px!important}
+.stk.env b{font-size:clamp(.8rem,3.2vw,1.05rem)!important;white-space:normal!important;text-align:center;line-height:.95!important;max-width:92%}
+@media (min-width:760px){.stk.env b{font-size:1.15rem!important}}
+.stk.env .envF{height:40%!important}.stk.env .envS{top:34%!important;width:20px!important;height:20px!important}.stk.env .envB{padding-bottom:6%!important;justify-content:flex-end!important}.stk.env b{margin-top:0!important}
+.stk.env .envB{aspect-ratio:1.1/1!important}
 </style>
 </head>
 <body>
@@ -3257,7 +3276,7 @@ function buildBoard(el){
   }
   // the letters
   { const short = x => { const w = x.split(/\s+/); return w.slice(0, 11).join(" ") + "…"; }, L1 = { en: "Message in a bottle", tr: "Şişedeki mesaj", de: "Flaschenpost" }[LANG] || "Message in a bottle", L2 = { en: "A letter for you", tr: "Sana bir mektup", de: "Ein Brief für dich" }[LANG] || "A letter for you";
-    const lt = (full, ttl, sig) => `<div class="stk letter mini" data-z="${esc(full)}"><img class="lfl" src="art/fl-tl.webp" alt="" draggable="false"><b>${esc(ttl)}</b><span>${esc(short(full))}</span>${sig ? `<em>— ${esc(sig)}</em>` : ""}<i class="seal">♥</i></div>`;
+    const lt = (full, ttl, sig) => `<div class="stk env" data-z="${esc(full)}"><div class="envB"><i class="envF"></i><i class="envS">♥</i><b>${esc(ttl)}</b>${sig ? `<em>${({ tr: "sevgiyle", de: "in Liebe" })[LANG] || "with love"}, ${esc(sig)}</em>` : `<em>${({ tr: "denizden", de: "vom Meer" })[LANG] || "from the sea"}</em>`}</div><img class="envL" src="art/fl-tl.webp" alt="" draggable="false"><img class="envR" src="art/fl-br.webp" alt="" draggable="false"></div>`;
     st.push({ html: lt(pick(CONFIG.heartbreak1.text), L1, "") }); st.push({ html: lt(pick(CONFIG.wish.wish), L2, CONFIG.from) }); }
 
   SONGS.forEach((sg, k) => st.push({ html: `<div class="stk song vin2" data-song="${k}"><div class="vin"><i class="lab"><b>${esc(sg.t)}</b><em>${esc(sg.a)}</em></i><i class="shine"></i></div><img class="vfl" src="art/fl-tl.webp" alt="" draggable="false"><span class="snote">▶</span></div>` }));
