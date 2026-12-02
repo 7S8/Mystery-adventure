@@ -967,7 +967,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 #roomSea{position:fixed!important;inset:0!important}
 #rHint:empty{display:none!important}
 #room:has(.gwrap:not(.desk):not(.bFull)) #rHint{font-size:.82rem!important;padding:5px 14px!important}
-@media (max-width:759px){#room:has(.gwrap:not(.desk):not(.bFull)) #rHint{left:auto!important;right:10px!important;transform:none!important;max-width:58vw!important;bottom:calc(150px + env(safe-area-inset-bottom))!important;text-align:right}}
+@media (max-width:759px){#room:has(.gwrap:not(.desk):not(.bFull)) #rHint{bottom:calc(22vh + 12px + env(safe-area-inset-bottom))!important;white-space:nowrap;max-width:none!important}}
 </style>
 </head>
 <body>
@@ -1054,7 +1054,7 @@ const I18N = {
     stop:"Stop {n}", skip:"Skip (test)", orders:"Captain's orders", go:"Full speed ahead", secured:"Treasure secured!", next_stop:"Next stop: {p}", back_chart:"Back to the chart", new_course:"New course: {p}",
     hull_k:"Hull breached", hull_h:"The ship needs repairs.", hull_p:"The treasure you already found stays safe in the hold.", hull_b:"Repair & sail on",
     lives_h:"Out of lives.", lives_p:"Food you already caught stays caught.", retry:"Try again",
-    h_steer:"Drag left / right · or ← →", h_hook:"Tap to drop the hook", h_spy:"Drag the spyglass · go to the edge to look further · hold still on an island", h_deck:"Drag to move · catch the food, dodge the bones", h_stars:"Tap the glowing star",
+    h_steer:"Drag left / right · or ← →", h_hook:"Tap to drop the hook", h_spy:"Drag the spyglass to find the islands", h_deck:"Drag to move · catch the food, dodge the bones", h_stars:"Tap the glowing star",
     bottle_p:"Something is floating next to the ship…", bottle_b:"Pull it", keep:"Keep sailing",
     last_p:"One last bottle. This one has your name on it.", last_b:"Open it", for_cap:"For Captain {n}", skip_type:"Skip typing", home:"Sail home",
     fin_t:"Welcome home, Captain", fin_k:"Home harbor · the whole voyage", r_voy:"The voyage of", r_crew:"Crew", r_alone:"None. He sailed alone.", r_by:"Written with love by", fin_big:"Happy<br>Birthday,<br>Captain.",
@@ -1092,7 +1092,7 @@ const I18N = {
     stop:"{n}. durak", skip:"Geç (test)", orders:"Kaptanın emri", go:"Tam yol ileri", secured:"Hazine güvende!", next_stop:"Sıradaki durak: {p}", back_chart:"Haritaya dön", new_course:"Yeni rota: {p}",
     hull_k:"Gövde delindi", hull_h:"Geminin tamire ihtiyacı var.", hull_p:"Bulduğun hazineler ambarda güvende.", hull_b:"Tamir et ve devam et",
     lives_h:"Canın kalmadı.", lives_p:"Yakaladığın yiyecekler sende kalıyor.", retry:"Tekrar dene",
-    h_steer:"Sola / sağa sürükle · veya ← →", h_hook:"Oltayı atmak için dokun", h_spy:"Dürbünü sürükle · daha uzağa bakmak için kenara git · adanın üzerinde sabit tut", h_deck:"Sürükle · yemekleri yakala, kılçıklardan kaç", h_stars:"Parlayan yıldıza dokun",
+    h_steer:"Sola / sağa sürükle · veya ← →", h_hook:"Oltayı atmak için dokun", h_spy:"Adaları bulmak için dürbünü sürükle", h_deck:"Sürükle · yemekleri yakala, kılçıklardan kaç", h_stars:"Parlayan yıldıza dokun",
     bottle_p:"Geminin yanında bir şey yüzüyor…", bottle_b:"Çıkar", keep:"Yola devam",
     last_p:"Son bir şişe. Bunun üzerinde senin adın yazıyor.", last_b:"Aç", for_cap:"Kaptan {n} için", skip_type:"Yazıyı geç", home:"Eve dön",
     fin_t:"Eve hoş geldin, Kaptan", fin_k:"Ana liman · tüm yolculuk", r_voy:"Yolculuğun kahramanı", r_crew:"Mürettebat", r_alone:"Yok. Tek başına yelken açtı.", r_by:"Sevgiyle yazan", fin_big:"İyi ki<br>doğdun,<br>Kaptan.",
@@ -1130,7 +1130,7 @@ const I18N = {
     stop:"Halt {n}", skip:"Überspringen (Test)", orders:"Befehl des Kapitäns", go:"Volle Kraft voraus", secured:"Schatz gesichert!", next_stop:"Nächster Halt: {p}", back_chart:"Zurück zur Karte", new_course:"Neuer Kurs: {p}",
     hull_k:"Leck im Rumpf", hull_h:"Das Schiff muss repariert werden.", hull_p:"Die Schätze, die du schon gefunden hast, sind sicher im Laderaum.", hull_b:"Reparieren und weitersegeln",
     lives_h:"Keine Leben mehr.", lives_p:"Was du schon gefangen hast, bleibt dir.", retry:"Nochmal versuchen",
-    h_steer:"Nach links / rechts ziehen · oder ← →", h_hook:"Tippe, um den Haken auszuwerfen", h_spy:"Zieh das Fernrohr · an den Rand, um weiter zu schauen · still über einer Insel halten", h_deck:"Ziehen · fang das Essen, weich den Gräten aus", h_stars:"Tippe auf den leuchtenden Stern",
+    h_steer:"Nach links / rechts ziehen · oder ← →", h_hook:"Tippe, um den Haken auszuwerfen", h_spy:"Zieh das Fernrohr, um die Inseln zu finden", h_deck:"Ziehen · fang das Essen, weich den Gräten aus", h_stars:"Tippe auf den leuchtenden Stern",
     bottle_p:"Neben dem Schiff treibt etwas…", bottle_b:"Rausziehen", keep:"Weitersegeln",
     last_p:"Eine letzte Flasche. Auf dieser steht dein Name.", last_b:"Öffnen", for_cap:"Für Kapitän {n}", skip_type:"Überspringen", home:"Heimsegeln",
     fin_t:"Willkommen zu Hause, Kapitän", fin_k:"Heimathafen · die ganze Reise", r_voy:"Die Reise von", r_crew:"Crew", r_alone:"Keine. Er segelte allein.", r_by:"Mit Liebe geschrieben von", fin_big:"Alles Gute<br>zum Geburtstag,<br>Kapitän.",
