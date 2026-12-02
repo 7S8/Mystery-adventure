@@ -2556,19 +2556,27 @@ function starGame(i, a, done){
     };
     on(g.wrap, "pointerdown", tap);
     loop((dt, tt, run) => {
-      const W = g.W, H = g.H, sc = Math.min(W, H * .55) / 40, cx = W * .56, cy = H * .3;
+      const W = g.W, H = g.H, ph = W < 760, sc = ph ? Math.min(W * .95, H * .45) / 40 : Math.min(W, H * .55) / 40, cx = W * (ph ? .52 : .56), cy = ph ? H * .29 + 12 * sc : H * .3;
       S.pts = heart.map(([x, y]) => [cx + x * sc, cy + y * sc]);
-      const res = sideScene(ctx, W, H, tt, P, { hy: .66, x: W * .2, s: Math.min(W / 900, H / 520), layer: 2, pose: "look", night: true,
+      const res = sideScene(ctx, W, H, tt, P, { hy: ph ? .74 : .66, x: W * .2, s: Math.min(W / 900, H / 520), layer: 2, pose: "look", night: true,
         mid: (hy) => { if (S.rise >= 0){ const k = Math.min(1, S.rise), y = hy + 30 - k * 60; const lg = ctx.createLinearGradient(0, 0, 0, hy + 20); lg.addColorStop(0, "rgba(246,220,156,0)"); lg.addColorStop(1, `rgba(246,220,156,${.35 * k})`); ctx.fillStyle = lg; ctx.fillRect(W * .62 - 30, 0, 60, hy + 20);
           glow(ctx, W * .62, y, 60, `rgba(246,220,156,${.6 * k})`); ctx.fillStyle = "#c8962f"; ctx.fillRect(W * .62 - 16, y - 11, 32, 22); ctx.fillStyle = "#fff1c4"; ctx.fillRect(W * .62 - 16, y - 11, 32, 3); ctx.fillRect(W * .62 - 2, y - 11, 4, 22); } } });
+      if (ph) seaLife(ctx, W, H, tt, .85, { dx: .5, dy: .87, f1: .12, f2: .3 });
       if (run && S.rise >= 0 && S.rise < 1.5){ S.rise += dt / 1.6; if (S.rise >= 1.5){ S.rise = 1.5; revealAll(a.items, labelOf(i), done); } }
       // constellation
       ctx.lineCap = "round";
       if (S.fin){ ctx.save(); ctx.beginPath(); S.pts.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = `rgba(210,71,90,${.18 + Math.sin(tt * 3) * .06})`; ctx.fill(); ctx.restore(); }
       ctx.strokeStyle = "rgba(246,220,156,.85)"; ctx.lineWidth = 2; ctx.shadowColor = "rgba(246,220,156,.8)"; ctx.shadowBlur = 10;
       ctx.beginPath(); for (let k = 0; k < S.next; k++){ const p = S.pts[k]; k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } if (S.fin) ctx.closePath(); ctx.stroke(); ctx.shadowBlur = 0;
-      S.pts.forEach((p, k) => { const on2 = k < S.next, nx = k === S.next && !S.fin;
-        ctx.fillStyle = on2 ? "#fff6d8" : "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(p[0], p[1], on2 ? 3.4 : 2.4, 0, 7); ctx.fill();
+      // falling stars
+      S.fall = S.fall || []; S.fs = (S.fs ?? 1) - dt;
+      if (ph && S.fs <= 0){ S.fs = rand(1.2, 2.6); S.fall.push({ x: rand(.05, .75) * W, y: rand(.3, .55) * H, l: 1, v: rand(380, 520) }); }
+      for (const f of S.fall){ f.l -= dt * 1.1; f.x += f.v * dt; f.y += f.v * .38 * dt; const a2 = Math.max(0, f.l), lg = ctx.createLinearGradient(f.x, f.y, f.x - 110, f.y - 42); lg.addColorStop(0, `rgba(255,246,216,${a2})`); lg.addColorStop(1, "rgba(255,246,216,0)"); ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - 110, f.y - 42); ctx.stroke(); glow(ctx, f.x, f.y, 8, `rgba(255,246,216,${a2 * .8})`); }
+      S.fall = S.fall.filter(f => f.l > 0);
+      S.pts.forEach((p, k) => { const on2 = k < S.next, nx = k === S.next && !S.fin, tw = .8 + Math.sin(tt * 3 + k * 1.7) * .2;
+        if (ph){ glow(ctx, p[0], p[1], on2 ? 16 : 11, `rgba(255,236,190,${on2 ? .7 : .45 * tw})`);
+        ctx.fillStyle = on2 ? "#fff6d8" : `rgba(255,252,240,${tw})`; ctx.beginPath(); ctx.arc(p[0], p[1], on2 ? 4.4 : 3.4, 0, 7); ctx.fill(); }
+        else { ctx.fillStyle = on2 ? "#fff6d8" : "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(p[0], p[1], on2 ? 3.4 : 2.4, 0, 7); ctx.fill(); }
         if (nx){ const pr = (tt * 1.6) % 1; ctx.strokeStyle = `rgba(246,220,156,${1 - pr})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], 6 + pr * 18, 0, 7); ctx.stroke(); glow(ctx, p[0], p[1], 16, "rgba(246,220,156,.5)"); } });
       for (const m of S.miss){ m.l -= dt; ctx.strokeStyle = `rgba(210,71,90,${m.l * 2})`; ctx.beginPath(); ctx.arc(m.x, m.y, (0.5 - m.l) * 40, 0, 7); ctx.stroke(); }
       S.miss = S.miss.filter(m => m.l > 0);
@@ -2704,7 +2712,7 @@ function typer(el, text, speed = 34){
     el._end = end; cleanups.push(() => clearInterval(iv));
   });
 }
-function seaLife(ctx, W, H, tt, z){
+function seaLife(ctx, W, H, tt, z, o = {}){
   const splash = (x, y, a) => { if (a <= 0) return; ctx.strokeStyle = `rgba(235,245,255,${a})`; ctx.lineWidth = 1.6 * z; ctx.beginPath(); ctx.ellipse(x, y, 16 * z * (1.4 - a), 4 * z * (1.4 - a), 0, 0, 7); ctx.stroke();
     ctx.fillStyle = `rgba(235,245,255,${a})`; for (let q = -2; q <= 2; q++){ ctx.beginPath(); ctx.arc(x + q * 6 * z, y - (6 + Math.abs(q * 2)) * z * a, 1.6 * z, 0, 7); ctx.fill(); } };
   const jump = (per, off, x0, span, y0, hgt, draw) => { const ph = ((tt + off) % per) / per, d = .26; if (ph < d){ const e = ph / d, x = x0 + span * e, y = y0 - Math.sin(e * Math.PI) * hgt, ang = Math.atan2(-Math.cos(e * Math.PI) * hgt * Math.PI, span) ;
@@ -2717,10 +2725,10 @@ function seaLife(ctx, W, H, tt, z){
     ctx.fillStyle = "#c9dbf2"; ctx.beginPath(); ctx.moveTo(-14 * k, 3 * k); ctx.quadraticCurveTo(6 * k, 8 * k, 26 * k, 1 * k); ctx.quadraticCurveTo(8 * k, 3 * k, -14 * k, 3 * k); ctx.fill();
     ctx.fillStyle = "#14295a"; ctx.beginPath(); ctx.arc(19 * k, -2.5 * k, 1.3 * k, 0, 7); ctx.fill(); };
   const fish = col => () => { const k = z * 1.4; ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 9 * k, 4 * k, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(-7 * k, 0); ctx.lineTo(-14 * k, -5 * k); ctx.lineTo(-14 * k, 5 * k); ctx.fill(); };
-  const yb = H * (W < 600 ? .8 : .84);
-  jump(7, 0, W * .08, W * (W < 600 ? .3 : .2), yb, H * (W < 600 ? .07 : .09), dol);
-  jump(5.5, 2.2, W * .62, W * .07, H * .86, H * .05, fish("#f2b46a"));
-  jump(6.3, 4.1, W * .74, W * .06, H * .9, H * .045, fish("#9cc3ff"));
+  const yb = o.dy ? H * o.dy : H * (W < 600 ? .8 : .84);
+  jump(7, 0, W * (o.dx ?? .08), W * (W < 600 ? .3 : .2), yb, H * (W < 600 ? .07 : .09), dol);
+  jump(5.5, 2.2, W * (o.f1 ?? .62), W * .07, H * .86, H * .05, fish("#f2b46a"));
+  jump(6.3, 4.1, W * (o.f2 ?? .74), W * .06, H * .9, H * .045, fish("#9cc3ff"));
 }
 function bottleRoom(isLetter, next){
   const body = $("#rBody");
