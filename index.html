@@ -1061,6 +1061,11 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 #player .plFl3{left:auto!important;right:-14px!important;top:-18px!important;bottom:auto!important;width:46px!important;transform:scaleX(-1)!important}
 #player .plFl4{left:auto!important;right:-12px!important;bottom:-16px!important;top:auto!important;width:46px!important;transform:none!important}
 
+
+/* centered player + hide fix */
+#player{left:0!important;right:0!important;margin:0 auto!important}
+#player .plCtl .x{display:flex!important;width:22px!important;height:22px!important;margin-left:4px;font-size:.7rem!important;opacity:1!important;color:#f6ead6!important;border:1px solid rgba(240,200,160,.5);background:rgba(255,255,255,.06)!important}
+#player[hidden]{display:none!important}
 </style>
 </head>
 <body>
