@@ -2018,6 +2018,11 @@ function drawTodSky(ctx, W, H, tt, td, avoid){
   if (td === "dawn"){ ctx.save(); ctx.globalAlpha = .45; drawStarfield(ctx, W, H * .45, tt, 25, null); ctx.restore(); birds("rgba(40,30,70,.7)"); return; }
   drawStarfield(ctx, W, H, tt, W < 600 ? 80 : 150, avoid);
 }
+
+function todPh(){ return ({ night: 0, dawn: 1, morning: 1.6, day: 2.6, sunset: 4 })[todKey()] ?? 0; }
+const TODG = { night: null, dawn: ["#2a3570", "#8a7aa8", "#f4b49a"], morning: ["#41639f", "#7d95c4", "#c3c3d8", "#ecd0bf"], day: ["#5b9be0", "#a9cdf1", "#e4f1fc"], sunset: ["#3a3c7e", "#8a6aa0", "#e48f78", "#f7c08a"] };
+function todFill(ctx, W, H, td){ const c = TODG[td]; if (!c){ const g = ctx.createRadialGradient(W / 2, H * .35, 0, W / 2, H * .35, Math.max(W, H) * .8); g.addColorStop(0, "#132e66"); g.addColorStop(1, "#040b22"); ctx.fillStyle = g; }
+  else { const g = ctx.createLinearGradient(0, 0, 0, H); c.forEach((x, i) => g.addColorStop(i / (c.length - 1), x)); ctx.fillStyle = g; } ctx.fillRect(0, 0, W, H); }
 function scratchGame(i, a, done){
   const n = a.items.length; score(`0 / ${n}`); hint("h_scratch");
   const body = $("#rBody");
@@ -2027,9 +2032,9 @@ function scratchGame(i, a, done){
       <div class="tarea"><div class="tprize"><small>${t("tk_prize")} · ${k + 1}</small><b>${esc(pick(it.text))}</b>${it.sub ? `<em class="tsub">${esc(pick(it.sub))}</em>` : ""}</div><canvas class="foil"></canvas></div>
       <div class="tfoot">${t("tk_scratch")}</div></div><i class="twin">★ ${t("tk_won")}</i></div>`).join("")}</div></div>`;
   { const big = innerWidth >= 760 && innerHeight >= 560; const sea = document.createElement("div"); sea.id = "roomSea"; $("#room").prepend(sea);
-    const stopSea = sceneCanvas(sea, big ? (ctx, W, H, tt) => { const D = dayAt(0); if (D.moon) D.moon = { ...D.moon, x: .08, y: .07 }; sideScene(ctx, W, H, tt, D, { hy: .8, x: W * .78 + Math.sin(tt * .15) * W * .01, s: Math.min(W / 900, H / 620) * .62, pose: "wave", layer: 3, night: D.lights }); }
-      : (ctx, W, H, tt) => { const P = { ...skyP(SIDE.night), cloud: 0 }; delete P.moon; delete P.sun; const hy = H * .72; drawSky(ctx, W, hy, tt, P);
-        drawStarfield(ctx, W, hy, tt, 70);
+    const stopSea = sceneCanvas(sea, big ? (ctx, W, H, tt) => { const D = dayAt(todPh()); if (D.moon) D.moon = { ...D.moon, x: .08, y: .07 }; if (D.sun) delete D.sun; sideScene(ctx, W, H, tt, D, { hy: .8, x: W * .78 + Math.sin(tt * .15) * W * .01, s: Math.min(W / 900, H / 620) * .62, pose: "wave", layer: 3, night: D.lights }); }
+      : (ctx, W, H, tt) => { const td = todKey(), P = td === "night" ? { ...skyP(SIDE.night), cloud: 0 } : { ...dayAt(todPh()), cloud: 0 }; delete P.moon; delete P.sun; const hy = H * .72;
+        if (td === "night"){ drawSky(ctx, W, hy, tt, P); drawStarfield(ctx, W, hy, tt, 70); } else { todFill(ctx, W, hy, td); drawTodSky(ctx, W, hy, tt, td, null); }
         drawSea(ctx, W, H, hy, tt, P, 0, 6); });
     ROOMSEA = () => { stopSea(); sea.remove(); ROOMSEA = null; }; cleanups.push(() => ROOMSEA && ROOMSEA()); }
   const desk = body.querySelector(".desk"), coin = desk.querySelector(".coinC");
@@ -2543,17 +2548,17 @@ function bottleRoom(isLetter, next){
       const lines = pick(CONFIG.heartbreak1.text).split("\n");
       const D0 = 1.9;
       body.innerHTML = `<div class="nRolled"><img src="art/scroll-rolled.webp" alt=""></div><div class="nWrap"><img class="nf f1" src="art/fl-tl.webp" alt=""><img class="nf f2" src="art/fl-tl.webp" alt=""><img class="nf f3" src="art/fl-br.webp" alt=""><img class="nf f4" src="art/fl-br.webp" alt=""><img class="nf f5" src="art/fl-br.webp" alt=""><img class="nf f6" src="art/fl-tl.webp" alt=""><img class="nf g1" src="art/fl-br.webp" alt=""><img class="nf g2" src="art/fl-tl.webp" alt=""><img class="nf g3" src="art/fl-br.webp" alt=""><img class="nf g4" src="art/fl-tl.webp" alt=""><img class="nf g5" src="art/fl-br.webp" alt=""><img class="nf g6" src="art/fl-tl.webp" alt=""><img class="nf g7" src="art/fl-br.webp" alt=""><img class="nf g8" src="art/fl-tl.webp" alt=""><img class="nf s1" src="art/fl-tl.webp" alt=""><img class="nf s2" src="art/fl-br.webp" alt=""><img class="nf s3" src="art/fl-tl.webp" alt=""><img class="nf s4" src="art/fl-br.webp" alt=""><img class="nf s5" src="art/fl-tl.webp" alt=""><img class="nf s6" src="art/fl-br.webp" alt=""><img class="nf s7" src="art/fl-tl.webp" alt=""><img class="nf s8" src="art/fl-br.webp" alt=""><div class="nScroll nLetter"><div class="nLines">${lines.map((l, k) => `<span style="animation-delay:${D0 + k * .9}s">${esc(l) || "&nbsp;"}</span>`).join("")}</div><div class="nSig" style="animation-delay:${D0 + lines.length * .9}s">— ${esc(CONFIG.from)}</div></div></div><button class="cta signBtn bBtn nGo" id="go" style="opacity:0;animation:in .8s ${D0 + .3 + lines.length * .9}s forwards">${t("keep")}</button>`;
-      { const sky = document.createElement("div"); sky.id = "roomSea"; $("#room").prepend(sky); const st = sceneCanvas(sky, (ctx, W, H, tt) => { ctx.clearRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, H * .35, 0, W / 2, H * .35, Math.max(W, H) * .8); g.addColorStop(0, "#132e66"); g.addColorStop(1, "#040b22"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      { const sky = document.createElement("div"); sky.id = "roomSea"; $("#room").prepend(sky); const st = sceneCanvas(sky, (ctx, W, H, tt) => { ctx.clearRect(0, 0, W, H); const td = todKey(); todFill(ctx, W, H, td);
           const sc = document.querySelector(".nScroll"), c = sky.getBoundingClientRect(), r = sc ? sc.getBoundingClientRect() : null;
-          drawStarfield(ctx, W, H, tt, W < 600 ? 90 : 160, r ? { x: r.left - c.left - 20, y: r.top - c.top - 20, w: r.width + 40, h: r.height + 40 } : null); });
+          drawTodSky(ctx, W, H, tt, td, r ? { x: r.left - c.left - 20, y: r.top - c.top - 20, w: r.width + 40, h: r.height + 40 } : null); });
         ROOMSEA = () => { st(); sky.remove(); ROOMSEA = null; }; cleanups.push(() => ROOMSEA && ROOMSEA()); }
       $("#go").onclick = next; return;
     }
     const w = CONFIG.wish, paras = (pick(w.heartbreak) + "\n\n" + pick(w.wish)).split(/\n+/).filter(x => x.trim()), D0 = 1.9, step = 1.6;
     body.innerHTML = `<div class="nRolled"><img src="art/scroll-rolled.webp" alt=""></div><div class="nWrap"><img class="nf f1" src="art/fl-tl.webp" alt=""><img class="nf f2" src="art/fl-tl.webp" alt=""><img class="nf f3" src="art/fl-br.webp" alt=""><img class="nf f4" src="art/fl-br.webp" alt=""><img class="nf f5" src="art/fl-br.webp" alt=""><img class="nf f6" src="art/fl-tl.webp" alt=""><img class="nf g1" src="art/fl-br.webp" alt=""><img class="nf g2" src="art/fl-tl.webp" alt=""><img class="nf g3" src="art/fl-br.webp" alt=""><img class="nf g4" src="art/fl-tl.webp" alt=""><img class="nf g5" src="art/fl-br.webp" alt=""><img class="nf g6" src="art/fl-tl.webp" alt=""><img class="nf g7" src="art/fl-br.webp" alt=""><img class="nf g8" src="art/fl-tl.webp" alt=""><img class="nf s1" src="art/fl-tl.webp" alt=""><img class="nf s2" src="art/fl-br.webp" alt=""><img class="nf s3" src="art/fl-tl.webp" alt=""><img class="nf s4" src="art/fl-br.webp" alt=""><img class="nf s5" src="art/fl-tl.webp" alt=""><img class="nf s6" src="art/fl-br.webp" alt=""><img class="nf s7" src="art/fl-tl.webp" alt=""><img class="nf s8" src="art/fl-br.webp" alt=""><div class="nScroll nLetter"><div class="nFor">${esc(t("for_cap", { n: CONFIG.name }))}</div><div class="nLines">${paras.map((l, k) => `<span style="animation-delay:${D0 + k * step}s">${esc(l)}</span>`).join("")}</div><div class="nSig" style="animation-delay:${D0 + paras.length * step}s">${esc(t("with_love"))}<br>${esc(CONFIG.from)}</div></div></div><button class="cta signBtn bBtn nGo" id="go" style="opacity:0;animation:in .8s ${D0 + .4 + paras.length * step}s forwards">${t("home")}</button>`;
-    { const sky = document.createElement("div"); sky.id = "roomSea"; $("#room").prepend(sky); const st = sceneCanvas(sky, (ctx, W, H, tt) => { ctx.clearRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, H * .35, 0, W / 2, H * .35, Math.max(W, H) * .8); g.addColorStop(0, "#132e66"); g.addColorStop(1, "#040b22"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    { const sky = document.createElement("div"); sky.id = "roomSea"; $("#room").prepend(sky); const st = sceneCanvas(sky, (ctx, W, H, tt) => { ctx.clearRect(0, 0, W, H); const td = todKey(); todFill(ctx, W, H, td);
         const sc = document.querySelector(".nScroll"), c = sky.getBoundingClientRect(), r = sc ? sc.getBoundingClientRect() : null;
-        drawStarfield(ctx, W, H, tt, W < 600 ? 90 : 160, r ? { x: r.left - c.left - 20, y: r.top - c.top - 20, w: r.width + 40, h: r.height + 40 } : null); });
+        drawTodSky(ctx, W, H, tt, td, r ? { x: r.left - c.left - 20, y: r.top - c.top - 20, w: r.width + 40, h: r.height + 40 } : null); });
       ROOMSEA = () => { st(); sky.remove(); ROOMSEA = null; }; cleanups.push(() => ROOMSEA && ROOMSEA()); }
     sfx("win");
     $("#go").onclick = next;
