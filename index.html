@@ -948,6 +948,12 @@ body:has(#room.active .gover[data-tod="day"])::after,body:has(#room.active .gove
 #modal[data-tod="morning"] .mcard .lab,#room .gover[data-tod="morning"] .gcard .kicker{color:#fff3e6!important;text-shadow:0 2px 10px rgba(30,40,80,.5)!important}
 #room .gover[data-tod="morning"] .gcard p{color:#f8f3ec!important;text-shadow:0 2px 10px rgba(30,40,80,.6)!important}
 body:has(#modal.open[data-tod="morning"])::after,body:has(#room.active .gover[data-tod="morning"])::after{background:radial-gradient(ellipse at center,transparent 65%,rgba(0,3,12,.2))!important}
+
+#modal[data-tod="midmorning"],#room .gover[data-tod="midmorning"]{background:linear-gradient(#4a7cc0,#8eb0dc 45%,#cbd8ea 78%,#efe2d6)!important}
+#modal[data-tod="midmorning"] .mcard .lab,#room .gover[data-tod="midmorning"] .gcard .kicker{color:#fff6ec!important;text-shadow:0 2px 10px rgba(30,40,80,.5)!important}
+#room .gover[data-tod="midmorning"] .gcard p{color:#fbf7f0!important;text-shadow:0 2px 10px rgba(30,40,80,.6)!important}
+#room .gover[data-tod="midmorning"] .gcard h3{text-shadow:0 3px 14px rgba(20,30,70,.45)!important}
+body:has(#modal.open[data-tod="midmorning"])::after,body:has(#room.active .gover[data-tod="midmorning"])::after{background:radial-gradient(ellipse at center,transparent 65%,rgba(0,3,12,.2))!important}
 </style>
 </head>
 <body>
@@ -1989,13 +1995,14 @@ function drawStarfield(ctx, W, hy, tt, N, avoid){
         ctx.restore();
 }
 
-function todKey(){ const k = (typeof SKY !== "undefined" && SKY !== "auto") ? SKY : ((typeof STOPS !== "undefined" && STOPS[CUR] && STOPS[CUR].tod) || ["night"])[0]; return ({ dawn: "dawn", morning: "morning", noon: "day", afternoon: "day", sunset: "sunset" })[k] || "night"; }
+function todKey(){ const tv = (typeof STOPS !== "undefined" && STOPS[CUR] && STOPS[CUR].tod) || ["night", 0]; if ((typeof SKY === "undefined" || SKY === "auto") && tv[0] === "morning" && tv[1] >= 10) return "midmorning"; const k = (typeof SKY !== "undefined" && SKY !== "auto") ? SKY : tv[0]; return ({ dawn: "dawn", morning: "morning", noon: "day", afternoon: "day", sunset: "sunset" })[k] || "night"; }
 function drawTodSky(ctx, W, H, tt, td, avoid){
   const birds = col => { ctx.strokeStyle = col; ctx.lineCap = "round"; for (let q = 0; q < 5; q++){ const z = (W < 600 ? 1 : 1.4) * (1 - q * .1), x = ((q * .23 + tt * (.02 + q * .005)) % 1.3 - .15) * W, y = H * (.12 + q * .05) + Math.sin(tt * .7 + q) * 10, f = Math.sin(tt * 8 + q * 1.7) * 5 * z;
     ctx.lineWidth = 2 * z; ctx.beginPath(); ctx.moveTo(x - 10 * z, y - f); ctx.quadraticCurveTo(x - 4 * z, y - 5 * z - f * .3, x, y); ctx.quadraticCurveTo(x + 4 * z, y - 5 * z - f * .3, x + 10 * z, y - f); ctx.stroke(); } };
   const clouds = (n, cols, flat, blur) => { ctx.save(); ctx.filter = `blur(${blur}px)`; for (let q = 0; q < n; q++){ const cw = (W < 600 ? 130 : 220) * (.8 + (q % 3) * .25), x = ((q * .31 + tt * (6 + q * 2.5) / W) % 1.4 - .2) * W, y = H * (.08 + ((q * .37) % 1) * .8);
     ctx.fillStyle = cols[q % cols.length]; for (const [dx, dy, r] of [[0, 0, .3], [.22, -.08, .26], [.42, 0, .28], [.2, .06, .3], [-.16, .05, .22]]){ ctx.beginPath(); ctx.ellipse(x + dx * cw, y + dy * cw, r * cw, r * cw * flat, 0, 0, 7); ctx.fill(); } } ctx.restore(); };
   if (td === "day"){ clouds(6, ["rgba(255,255,255,.6)", "rgba(255,255,255,.78)"], .62, 6); birds("rgba(30,55,100,.75)"); return; }
+  if (td === "midmorning"){ clouds(5, ["rgba(255,255,255,.5)", "rgba(255,250,245,.62)"], .55, 7); birds("rgba(30,55,100,.72)"); return; }
   if (td === "morning"){ clouds(4, ["rgba(255,236,225,.38)", "rgba(255,245,238,.45)"], .5, 8); birds("rgba(40,50,90,.7)"); return; }
   if (td === "sunset"){ clouds(5, ["rgba(250,160,150,.38)", "rgba(255,190,170,.45)"], .45, 8); birds("rgba(40,25,60,.75)"); return; }
   if (td === "dawn"){ ctx.save(); ctx.globalAlpha = .45; drawStarfield(ctx, W, H * .45, tt, 25, null); ctx.restore(); birds("rgba(40,30,70,.7)"); return; }
@@ -2748,7 +2755,7 @@ new MutationObserver(() => { document.querySelectorAll("#room .gover:not([data-s
 /* stars behind every pop-up */
 (() => { const m = document.getElementById("modal"); if (!m) return; const d = document.createElement("div"); d.className = "mSky"; m.prepend(d); let stop = null;
   new MutationObserver(() => { const open = m.classList.contains("open");
-    const todNow = () => { const k = (typeof SKY !== "undefined" && SKY !== "auto") ? SKY : ((typeof STOPS !== "undefined" && STOPS[CUR] && STOPS[CUR].tod) || ["night"])[0]; return ({ dawn: "dawn", morning: "morning", noon: "day", afternoon: "day", sunset: "sunset" })[k] || "night"; };
+    const todNow = () => { if (typeof todKey === "function") return todKey(); const k = (typeof SKY !== "undefined" && SKY !== "auto") ? SKY : ((typeof STOPS !== "undefined" && STOPS[CUR] && STOPS[CUR].tod) || ["night"])[0]; return ({ dawn: "dawn", morning: "morning", noon: "day", afternoon: "day", sunset: "sunset" })[k] || "night"; };
     if (open) m.dataset.tod = todNow();
     if (open && !stop) stop = sceneCanvas(d, (ctx, W, H, tt) => { ctx.clearRect(0, 0, W, H); const c = m.querySelector(".mcard"), b = d.getBoundingClientRect(), r = c ? c.getBoundingClientRect() : null; const tn = todNow(); if (m.dataset.tod !== tn) m.dataset.tod = tn; const td = tn;
       const birds = (col) => { ctx.strokeStyle = col; ctx.lineCap = "round"; for (let q = 0; q < 5; q++){ const z = (W < 600 ? 1 : 1.4) * (1 - q * .1), x = ((q * .23 + tt * (.02 + q * .005)) % 1.3 - .15) * W, y = H * (.12 + q * .05) + Math.sin(tt * .7 + q) * 10, f = Math.sin(tt * 8 + q * 1.7) * 5 * z;
@@ -2757,7 +2764,7 @@ new MutationObserver(() => { document.querySelectorAll("#room .gover:not([data-s
       if (td === "sunset"){ ctx.save(); ctx.filter = "blur(8px)"; for (let q = 0; q < 5; q++){ const cw = (W < 600 ? 140 : 230) * (.8 + (q % 3) * .25), x = ((q * .33 + tt * (5 + q * 2) / W) % 1.4 - .2) * W, y = H * (.1 + ((q * .41) % 1) * .75);
           ctx.fillStyle = q % 2 ? "rgba(255,190,170,.45)" : "rgba(250,160,150,.38)"; for (const [dx, dy, r] of [[0, 0, .32], [.26, -.06, .26], [.48, .02, .28], [-.2, .04, .22]]){ ctx.beginPath(); ctx.ellipse(x + dx * cw, y + dy * cw, r * cw, r * cw * .45, 0, 0, 7); ctx.fill(); } }
         ctx.restore(); birds("rgba(40,25,60,.75)"); return; }
-      if (td === "day" || td === "morning"){ ctx.save(); ctx.filter = "blur(6px)"; if (td === "morning") ctx.globalAlpha = .55; for (let q = 0; q < 6; q++){ const sp = 6 + q * 2.5, cw = (W < 600 ? 120 : 200) * (.8 + (q % 3) * .25), x = ((q * .31 + tt * sp / W) % 1.4 - .2) * W, y = H * (.08 + ((q * .37) % 1) * .8);
+      if (td === "day" || td === "morning" || td === "midmorning"){ ctx.save(); ctx.filter = "blur(6px)"; if (td !== "day") ctx.globalAlpha = td === "morning" ? .55 : .8; for (let q = 0; q < 6; q++){ const sp = 6 + q * 2.5, cw = (W < 600 ? 120 : 200) * (.8 + (q % 3) * .25), x = ((q * .31 + tt * sp / W) % 1.4 - .2) * W, y = H * (.08 + ((q * .37) % 1) * .8);
           ctx.fillStyle = `rgba(255,255,255,${.55 + (q % 2) * .2})`; for (const [dx, dy, r] of [[0, 0, .3], [.22, -.08, .26], [.42, 0, .28], [.2, .06, .3], [-.16, .05, .22]]){ ctx.beginPath(); ctx.ellipse(x + dx * cw, y + dy * cw, r * cw, r * cw * .62, 0, 0, 7); ctx.fill(); } } ctx.restore(); birds("rgba(30,55,100,.75)"); return; } if (td !== "night"){ ctx.save(); ctx.globalAlpha = .45; drawStarfield(ctx, W, H * .45, tt, 25, null); ctx.restore(); return; }
       drawStarfield(ctx, W, H, tt, W < 600 ? 80 : 150, r ? { x: r.left - b.left - 10, y: r.top - b.top - 10, w: r.width + 20, h: r.height + 20 } : null); });
     if (!open && stop){ stop(); stop = null; } }).observe(m, { attributes: true, attributeFilter: ["class"] }); })();
