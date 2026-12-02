@@ -1395,6 +1395,45 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 @media (min-width:760px){.stk.env b{font-size:1.15rem!important}}
 .stk.env .envF{height:40%!important}.stk.env .envS{top:34%!important;width:20px!important;height:20px!important}.stk.env .envB{padding-bottom:6%!important;justify-content:flex-end!important}.stk.env b{margin-top:0!important}
 .stk.env .envB{aspect-ratio:1.1/1!important}
+
+/* family: wooden frame + flowers + stars */
+#modal[data-fam="1"] .famSky{position:fixed;inset:0;z-index:0;pointer-events:none}
+#modal[data-fam="1"] .mcard{position:relative;z-index:1}
+#modal[data-fam="1"] .famF{background:#3a2214!important;padding:20px 18px!important;border-radius:3px!important;box-shadow:0 18px 44px rgba(0,0,0,.6)!important}
+#modal[data-fam="1"] .famF::before{display:none!important}
+#modal[data-fam="1"] .famF .fw{position:absolute;z-index:1;pointer-events:none}
+#modal[data-fam="1"] .famF .fw.t{left:-10px;right:-10px;top:0;height:22px;background:url(art/fr-top.webp) center/100% 100%}
+#modal[data-fam="1"] .famF .fw.b{left:-10px;right:-10px;bottom:0;height:22px;background:url(art/fr-bot.webp) center/100% 100%}
+#modal[data-fam="1"] .famF .fw.l{left:0;top:20px;bottom:20px;width:20px;background:url(art/fr-l.webp) center top/100% auto repeat-y}
+#modal[data-fam="1"] .famF .fw.r{right:0;top:20px;bottom:20px;width:20px;background:url(art/fr-r.webp) center top/100% auto repeat-y}
+#modal[data-fam="1"] .famIn{position:relative;z-index:2;background:#0e1f4d!important;padding:6px!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)!important}
+#modal[data-fam="1"] .famFl{z-index:4!important}
+#modal[data-fam="1"] .famFl.e{left:30%;top:-16%;width:24%;transform:rotate(-8deg)}
+#modal[data-fam="1"] .famFl.f{left:46%;bottom:-15%;width:22%;transform:scaleX(-1)}
+#modal[data-fam="1"] .famFl.g{left:-7%;top:38%;width:15%;transform:rotate(-12deg)}
+#modal[data-fam="1"] .famFl.h{right:-7%;top:34%;width:15%;transform:scaleX(-1) rotate(-10deg)}
+#modal[data-fam="1"] .famFl.g{left:-11%!important;width:12%!important;top:42%!important}#modal[data-fam="1"] .famFl.h{right:-11%!important;width:12%!important;top:40%!important}
+
+#modal[data-fam="1"] .mcard{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+#modal[data-fam="1"] .famF{margin-top:44px!important}
+#modal[data-fam="1"] .famFl.i{left:16%;top:-14%;width:20%;transform:rotate(10deg)}
+#modal[data-fam="1"] .famFl.j{right:14%;top:-15%;width:21%;transform:scaleX(-1) rotate(-6deg)}
+#modal[data-fam="1"] .famFl.k{left:16%;bottom:-14%;width:19%;transform:scaleY(-1)}
+#modal[data-fam="1"] .famFl.l{right:16%;bottom:-14%;width:20%}
+#modal[data-fam="1"] .famFl.m{left:-10%;bottom:6%;width:11%;transform:rotate(20deg)}
+#modal[data-fam="1"] .famFl.n{right:-10%;bottom:10%;width:11%;transform:scaleX(-1) rotate(15deg)}
+#modal[data-fam="1"] .famP{font:400 clamp(1.25rem,5vw,1.7rem)/1.25 'Pinyon Script',cursive;color:#8fb4ff;text-shadow:0 2px 12px rgba(80,120,220,.45);margin:0 auto 18px;max-width:92vw;text-align:center;animation:famIn 1.2s .6s both}
+#modal[data-fam="1"] .famT{margin-bottom:2px!important}
+#modal[data-fam="1"] .famSky canvas{display:block;width:100%!important;height:100%!important}
+@media (max-width:759px){#modal[data-fam="1"] .famF{margin-top:13vh!important}}
+@media (max-width:759px){#modal[data-fam="1"] .famF{margin-top:9vh!important}}
+#modal[data-fam="1"] .mcard{min-height:0!important;display:block!important}
+#modal:not([data-fam="1"]) > .famSky{display:none}
+#modal[data-fam="1"] .mcard{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center}
+#modal[data-fam="1"] .famT{margin-top:20px!important}
+@media (max-width:759px){#modal[data-fam="1"] .mcard{padding-top:7vh!important}#modal[data-fam="1"] .famF{margin-top:44px!important}}
+@media (max-width:759px){#modal[data-fam="1"] .mcard{padding-top:12vh!important}}
+@media (min-width:760px){#modal[data-fam="1"] .mcard{padding-top:5vh!important}}
 </style>
 </head>
 <body>
@@ -1716,10 +1755,18 @@ function reveal(item, label, cb){
   try { $("#modal").dataset.tod = todKey(); } catch(e){}
   $("#modal").dataset.fam = "";
   if (item.style === "family"){ MODAL = true; $("#modal").dataset.cui = ""; $("#modal").dataset.fam = "1";
-    $("#mcard").innerHTML = `<div class="lab">${esc(label)}</div><div class="famF"><div class="famGlow"></div><div class="famIn"><img src="${esc(item.photo)}" alt=""></div><img class="famFl a" src="art/fl-tl.webp" alt=""><img class="famFl b" src="art/fl-br.webp" alt=""><img class="famFl c" src="art/fl-tl.webp" alt=""><img class="famFl d" src="art/fl-br.webp" alt="">${[0,1,2,3,4,5].map(k => `<i class="famH" style="--k:${k}">♥</i>`).join("")}</div><h3 class="famT">${esc(pick(item.text))}</h3><button class="cta" id="mOk" data-t="cont">${t("cont")}</button>`;
+    $("#mcard").innerHTML = `<div class="lab">${esc(label)}</div><div class="famSky" id="famSky"></div><div class="famF"><i class="fw t"></i><i class="fw b"></i><i class="fw l"></i><i class="fw r"></i><div class="famGlow"></div><div class="famIn"><img src="${esc(item.photo)}" alt=""></div><img class="famFl a" src="art/fl-tl.webp" alt=""><img class="famFl b" src="art/fl-br.webp" alt=""><img class="famFl c" src="art/fl-tl.webp" alt=""><img class="famFl d" src="art/fl-br.webp" alt=""><img class="famFl e" src="art/fl-tl.webp" alt=""><img class="famFl f" src="art/fl-br.webp" alt=""><img class="famFl g" src="art/cui/tr_br.webp" alt=""><img class="famFl h" src="art/cui/th_br.webp" alt=""><img class="famFl i" src="art/fl-br.webp" alt=""><img class="famFl j" src="art/fl-tl.webp" alt=""><img class="famFl k" src="art/fl-tl.webp" alt=""><img class="famFl l" src="art/fl-br.webp" alt=""><img class="famFl m" src="art/cui/tr_br.webp" alt=""><img class="famFl n" src="art/cui/th_br.webp" alt="">${[0,1,2,3,4,5].map(k => `<i class="famH" style="--k:${k}">♥</i>`).join("")}</div><h3 class="famT">${esc(pick(item.text))}</h3><p class="famP">${({ tr: "Nereye yelken açarsan aç,<br>seni her zaman eve getiren limanlar", de: "Wohin du auch segelst,<br>sie sind der Hafen, der dich nach Hause bringt" })[LANG] || "Wherever you sail,<br>they are the harbor that brings you home"}</p><button class="cta" id="mOk" data-t="cont">${t("cont")}</button>`;
     $("#modal").classList.add("open");
+    document.querySelectorAll("#modal > .famSky").forEach(e => e.remove()); $("#modal").prepend($("#famSky"));
+    let fall = [], nf = .3; const SR = Array.from({ length: 110 }, () => [Math.random(), Math.random(), Math.random()]);
+    const fstop = sceneCanvas($("#famSky"), (ctx, W, H, tt, dt) => { ctx.clearRect(0, 0, W, H);
+      for (let k = 0; k < SR.length; k++){ const [rx, ry, rz] = SR[k], x = rx * W, y = ry * H, tw = .5 + Math.sin(tt * (1.3 + rz) + k * 1.7) * .5, r = 1.3 + rz * 2.6; glow(ctx, x, y, r * 3.5, `rgba(255,236,190,${.3 * tw})`); ctx.fillStyle = `rgba(255,250,235,${.5 + .5 * tw})`; starP(ctx, x, y, r, tt * .2 + k); ctx.fill(); }
+      if ((nf -= dt) <= 0){ nf = rand(.3, .8); fall.push({ x: rand(.05, .8) * W, y: rand(.02, .6) * H, l: 1, v: rand(380, 560) }); }
+      for (const q of fall){ q.l -= dt * 1.1; q.x += q.v * dt; q.y += q.v * .38 * dt; const a2 = Math.max(0, q.l), lg = ctx.createLinearGradient(q.x, q.y, q.x - 120, q.y - 46); lg.addColorStop(0, `rgba(255,246,216,${a2})`); lg.addColorStop(1, "rgba(255,246,216,0)"); ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - 120, q.y - 46); ctx.stroke(); glow(ctx, q.x, q.y, 9, `rgba(255,246,216,${a2 * .8})`); }
+      fall = fall.filter(q => q.l > 0); });
+    setTimeout(() => dispatchEvent(new Event("resize")), 40);
     const b = $("#mOk"); setTimeout(() => b.focus(), 50);
-    b.onclick = () => { $("#modal").classList.remove("open"); MODAL = false; MODAL_KEYS = null; cb && cb(); };
+    b.onclick = () => { fstop && fstop(); const fsk = $("#famSky"); fsk && fsk.remove(); $("#modal").classList.remove("open"); MODAL = false; MODAL_KEYS = null; cb && cb(); };
     return; }
   MODAL = true; sfx("win");
   if (item.code){ MODAL = true; sfx("horn");
