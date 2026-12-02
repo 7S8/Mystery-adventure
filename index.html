@@ -1829,6 +1829,7 @@ function tzParts(ts){ const p = {}; new Intl.DateTimeFormat("en-US", { timeZone:
 function tzOffset(ts){ const p = tzParts(ts); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ts / 1000) * 1000; }
 function berlin(y, mo, d, h = 0, mi = 0, s = 0){ const g = Date.UTC(y, mo - 1, d, h, mi, s); const x = g - tzOffset(g); return new Date(g - tzOffset(x)); }
 function target(){
+  if (params.has("demo")) return new Date(Date.now() + 15000);
   if (CONFIG.unlockAt){ const m = CONFIG.unlockAt.match(/(\d+)-(\d+)-(\d+)(?:T(\d+):(\d+)(?::(\d+))?)?/); if (m) return berlin(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)); }
   const p = tzParts(Date.now()); return berlin(p.year, p.month, p.day + 1);
 }
