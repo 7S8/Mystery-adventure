@@ -1081,7 +1081,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 
 /* painted full backgrounds for food pop-up, by time of day */
 #modal[data-cui] .mCity{top:0!important;height:auto!important;-webkit-mask:none!important;mask:none!important;background-size:cover!important;background-position:center bottom!important;filter:none!important}
-#modal[data-cui] .mSky{display:none!important}
+#modal[data-cui="tr"] .mSky,#modal[data-cui="th"] .mSky{display:none!important}
 #modal[data-cui="tr"][data-tod="day"] .mCity{background-image:url(art/cui/bg_tr_day.webp)!important}
 #modal[data-cui="tr"][data-tod="morning"] .mCity{background-image:url(art/cui/bg_tr_day.webp)!important}
 #modal[data-cui="tr"][data-tod="sunset"] .mCity{background-image:url(art/cui/bg_tr_sunset.webp)!important}
