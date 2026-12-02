@@ -969,6 +969,16 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 #room:has(.gwrap:not(.desk):not(.bFull)) #rHint{font-size:.82rem!important;padding:5px 14px!important}
 @media (max-width:759px){#room:has(.gwrap:not(.desk):not(.bFull)) #rHint{bottom:calc(22vh + 12px + env(safe-area-inset-bottom))!important;white-space:nowrap;max-width:none!important}}
 #rHint{transition:opacity .6s}#rHint.gone{opacity:0!important;pointer-events:none}
+
+#modal .mCity{position:absolute;left:0;right:0;bottom:0;height:46vh;z-index:0;pointer-events:none;display:none;background-size:cover;background-position:center bottom;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+#modal[data-cui="tr"] .mCity{display:block;background-image:url(art/cui/tr_sky.webp)}
+#modal[data-cui="th"] .mCity{display:block;background-image:url(art/cui/th_sky.webp);background-position:72% bottom}
+#modal[data-cui="tr"],#modal[data-cui="th"]{background:linear-gradient(#3a3c7e,#7b5ea0 42%,#d98a8f 75%,#f2b08a)!important}
+#modal .hangW[class*="cu-"] .hGarl,#modal .hangW[class*="cu-"] .hFl{display:none!important}
+#modal .hangW .cuD{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#modal .hangW.cu-tr .d1{left:-14%;top:-20%;width:52%}#modal .hangW.cu-tr .d2{right:-12%;top:-10%;width:34%}#modal .hangW.cu-tr .d3{right:-12%;bottom:-10%;width:34%}
+#modal .hangW.cu-th .d1{left:-14%;top:-22%;width:34%}#modal .hangW.cu-th .d2{right:-12%;top:-14%;width:32%}#modal .hangW.cu-th .d3{right:-12%;bottom:-12%;width:30%}
+#modal .hangW .cuF{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}#modal .hangW .cuF.f1{left:-8%;bottom:-8%;width:30%;transform:scaleX(-1)}#modal .hangW .cuF.f2{right:-6%;top:-6%;width:24%;transform:scaleX(-1) rotate(10deg)}#modal .hangW .cuF.f3{right:4%;bottom:-11%;width:22%}
 </style>
 </head>
 <body>
@@ -1270,6 +1280,7 @@ function reveal(item, label, cb){
     const b = $("#mOk"); setTimeout(() => b.focus(), 50);
     b.onclick = () => { $("#modal").classList.remove("open"); MODAL = false; MODAL_KEYS = null; cb && cb(); };
     return; }
+  { const src = item.photo || ""; $("#modal").dataset.cui = /food-padthai/.test(src) ? "th" : /food-/.test(src) ? "tr" : ""; }
   const ph = item.photos || [];
   $("#mcard").innerHTML = `<div class="lab">${esc(label)}</div>${item.style === "neon" && !item.photo ? `<div class="neon big"><b>${esc(pick(item.text))}</b><small>★ BANGKOK ★</small></div>` : ph.length ? `<div class="photo alb" style="--r:-1.5deg"><img id="albImg" src="${esc(ph[0])}" alt=""><div class="cap" id="albC">1 / ${ph.length}</div></div>${ph.length > 1 ? `<div class="anav"><button id="aPrev" aria-label="Previous photo">‹</button><span>${t("photos_n", { n: ph.length })}</span><button id="aNext" aria-label="Next photo">›</button></div>` : ""}` : (item.photo ? photoHTML(item.photo) : "")}<h3>${esc(pick(item.text))}</h3>${item.sub ? `<p class="msub">${esc(pick(item.sub))}</p>` : ""}${kindTag(item)}<button class="cta" id="mOk" data-t="cont">${t("cont")}</button>`;
   $("#modal").classList.add("open");
@@ -2783,7 +2794,7 @@ new MutationObserver(() => { document.querySelectorAll("#room .gover:not([data-s
     const td = todKey(); if (o.dataset.tod !== td) o.dataset.tod = td; drawTodSky(ctx, W, H, tt, td, r ? { x: r.left - b.left - 16, y: r.top - b.top - 16, w: r.width + 32, h: r.height + 32 } : null); }); }); }).observe(document.body, { childList: true, subtree: true });
 
 /* stars behind every pop-up */
-(() => { const m = document.getElementById("modal"); if (!m) return; const d = document.createElement("div"); d.className = "mSky"; m.prepend(d); let stop = null;
+(() => { const m = document.getElementById("modal"); if (!m) return; const d = document.createElement("div"); d.className = "mSky"; m.prepend(d); const sk = document.createElement("div"); sk.className = "mCity"; m.prepend(sk); let stop = null;
   new MutationObserver(() => { const open = m.classList.contains("open");
     const todNow = () => { if (typeof todKey === "function") return todKey(); const k = (typeof SKY !== "undefined" && SKY !== "auto") ? SKY : ((typeof STOPS !== "undefined" && STOPS[CUR] && STOPS[CUR].tod) || ["night"])[0]; return ({ dawn: "dawn", morning: "morning", noon: "day", afternoon: "day", sunset: "sunset" })[k] || "night"; };
     if (open) m.dataset.tod = todNow();
@@ -2805,7 +2816,8 @@ new MutationObserver(() => { document.querySelectorAll("#room .gover:not([data-s
     const w = document.createElement("div"); w.className = "hangW"; ph.before(w); w.append(ph);
     w.insertAdjacentHTML("afterbegin", '<svg class="hRope" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 2 Q50 40 100 2" stroke="#c9a877" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/></svg><i class="hPin"></i>');
     { const h = m.querySelector(".mcard h3"); const im = ph.querySelector("img"); if (h && !ph.querySelector(".pName") && !(im && /lalaland/.test(im.src))) { const L = h.textContent.length; ph.insertAdjacentHTML("beforeend", `<span class="pName" style="font-size:${L > 22 ? 1.3 : L > 16 ? 1.42 : L > 12 ? 1.55 : 1.65}rem">${esc(h.textContent)}</span>`); } }
-    w.insertAdjacentHTML("beforeend", '<img class="hFl" src="art/fl-br.webp" alt=""><div class="hGarl"><img class="rFl r1" src="art/fl-tl.webp" alt=""><img class="rFl r2" src="art/fl-tl.webp" alt=""><img class="rFl r3" src="art/fl-tl.webp" alt=""><img class="rFl r4" src="art/fl-tl.webp" alt=""><img class="rFl r5" src="art/fl-tl.webp" alt=""><img class="rFl r6" src="art/fl-tl.webp" alt=""><img class="rFl r7" src="art/fl-tl.webp" alt=""><img class="rFl r8" src="art/fl-tl.webp" alt=""></div>'); };
+{ const cu = m.dataset.cui; if (cu){ w.classList.add("cu-" + cu); w.insertAdjacentHTML("beforeend", `<img class="cuD d1" src="art/cui/${cu}_tl.webp" alt=""><img class="cuD d2" src="art/cui/${cu}_tr.webp" alt=""><img class="cuD d3" src="art/cui/${cu}_br.webp" alt=""><img class="cuF f1" src="art/fl-br.webp" alt=""><img class="cuF f2" src="art/fl-tl.webp" alt=""><img class="cuF f3" src="art/fl-br.webp" alt="">`); } }
+        w.insertAdjacentHTML("beforeend", '<img class="hFl" src="art/fl-br.webp" alt=""><div class="hGarl"><img class="rFl r1" src="art/fl-tl.webp" alt=""><img class="rFl r2" src="art/fl-tl.webp" alt=""><img class="rFl r3" src="art/fl-tl.webp" alt=""><img class="rFl r4" src="art/fl-tl.webp" alt=""><img class="rFl r5" src="art/fl-tl.webp" alt=""><img class="rFl r6" src="art/fl-tl.webp" alt=""><img class="rFl r7" src="art/fl-tl.webp" alt=""><img class="rFl r8" src="art/fl-tl.webp" alt=""></div>'); };
   new MutationObserver(deco).observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); })();
 </script>
 </body>
