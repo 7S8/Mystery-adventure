@@ -1306,6 +1306,45 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 .stk.song.vin2 .lab b{color:#14295a!important;margin-bottom:12%!important;font-size:clamp(.45rem,1.8vw,.62rem)!important;line-height:1.05!important}
 .stk.song.vin2 .lab em{color:#c0572f!important;font-size:clamp(.55rem,2.2vw,.8rem)!important;line-height:1!important}
 .stk.song.vin2 .vfl{width:38%!important;left:-6%!important;bottom:-4%!important}
+
+/* ===== countdown restyle ===== */
+#lock .lighthouse{display:none!important}
+#lock .lockSky{position:absolute;inset:0;z-index:1;pointer-events:none}
+#lock > *:not(.lockSky):not(canvas){position:relative;z-index:2}
+#lock #lockK{font-family:'Pinyon Script',cursive!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:clamp(2rem,8vw,3.2rem)!important;line-height:1.1!important;color:#fff3d6!important;text-shadow:0 0 18px rgba(246,220,156,.6),0 3px 10px rgba(0,0,0,.6)!important;max-width:92vw;margin:0 auto 22px!important;text-align:center}
+#lock .digits{display:flex!important;align-items:center;justify-content:center;gap:clamp(6px,2vw,14px);font:inherit!important;letter-spacing:0!important}
+#lock .digits .dT{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(78px,22vw,124px);aspect-ratio:1/1.05;background:url(art/wood-white.webp) center/220px auto;border-radius:14px;box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,100,70,.35),inset 0 -6px 12px rgba(120,100,70,.18)}
+#lock .digits .dT i{font:900 clamp(2.4rem,10vw,4rem)/1 'Playfair Display',Georgia,serif;font-style:normal;color:#14295a;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#lock .digits .dT small{font:400 clamp(.95rem,3.6vw,1.25rem)/1 'Pinyon Script',cursive;color:#3b6fd8;margin-top:4px}
+#lock .digits .dS{color:#f6e2a8;font-size:clamp(.9rem,3vw,1.3rem);text-shadow:0 0 10px rgba(246,220,156,.8);animation:famP 2s ease-in-out infinite}
+#lock .digits > span:not(.dS){display:none}
+#lock p.dim{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic;text-transform:none!important;letter-spacing:.02em!important;font-size:clamp(1rem,4vw,1.2rem)!important;color:#dfe8fb!important;text-shadow:0 2px 8px rgba(0,0,0,.7);margin-top:22px!important;max-width:90vw}
+#lock .lkFl{position:absolute;z-index:2;width:clamp(90px,24vw,170px);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+#lock .lkFl.a{left:-10px;top:-6px}
+#lock .lkFl.b{right:-10px;bottom:calc(64px + env(safe-area-inset-bottom))}
+#lock #unlockBtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:min(70vw,280px);aspect-ratio:640/344;margin:22px auto 0;padding:0 14% .1em;background:url(art/sign-blank.webp) center/contain no-repeat;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));font:900 clamp(.8rem,3.4vw,1rem)/1.1 'Playfair Display',Georgia,serif;color:#14295a;text-align:center}
+#lock #unlockBtn[hidden]{display:none}
+#lock .lkFl{position:absolute!important}
+#lock .lkFl.a{left:-14px!important;top:-10px!important}
+#lock .lkFl.b{right:-14px!important;bottom:calc(60px + env(safe-area-inset-bottom))!important;top:auto!important}
+#lock .digits .dT{background:linear-gradient(rgba(255,250,238,.55),rgba(255,250,238,.55)),url(art/sign-blank.webp) 50% 45%/340% auto no-repeat!important;gap:6px}
+#lock .digits .dT small{margin-top:8px!important}
+
+/* countdown v2: same look as Guess what? */
+#lock .lkFl{display:none!important}
+#lock #lockK{font-family:'Pinyon Script',cursive!important;font-size:clamp(1.7rem,6.5vw,2.4rem)!important;color:#8fb4ff!important;text-shadow:0 2px 12px rgba(80,120,220,.45)!important;margin-bottom:14px!important}
+#lock .digits .dT{background:none!important;box-shadow:none!important;width:auto!important;aspect-ratio:auto!important;min-width:clamp(70px,20vw,120px)}
+#lock .digits .dT i{font:900 clamp(3.2rem,15vw,6rem)/1 'Playfair Display',Georgia,serif!important;color:#f6ead6!important;text-shadow:0 0 22px rgba(246,220,156,.35),0 4px 14px rgba(0,0,0,.5)!important}
+#lock .digits .dT small{font:400 clamp(1rem,4vw,1.4rem)/1 'Pinyon Script',cursive!important;color:#8fb4ff!important;margin-top:6px!important}
+#lock .digits .dS{color:#f6ead6!important;font:900 clamp(2.4rem,10vw,4.4rem)/1 'Playfair Display',Georgia,serif!important;text-shadow:none!important;animation:none!important;margin-top:-1.2rem;opacity:.75}
+#lock p.dim{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:normal!important;color:#c9d6f2!important;font-size:clamp(.95rem,3.8vw,1.15rem)!important}
+@media (min-width:760px){#lock .digits .dT i{font-size:6.5rem!important}#lock .digits .dS{font-size:4.6rem!important}#lock .digits .dT small{font-size:1.6rem!important}#lock #lockK{font-size:2.8rem!important}#lock p.dim{font-size:1.3rem!important}#lock .digits .dT{min-width:150px}}
+#lock .lockSky{position:fixed!important;inset:0!important;height:100vh;height:100dvh}
+#lock .lockSky canvas{display:block;width:100%!important;height:100%!important}
+#lock #unlockBtn::before,#lock #unlockBtn::after,#lock #unlockBtn>img,#lock #unlockBtn>svg{display:none!important}
+#lock #unlockBtn{animation:bob 2.6s ease-in-out infinite!important;opacity:1!important;font-size:clamp(1rem,4.4vw,1.3rem)!important;text-transform:none!important;letter-spacing:0!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important;width:min(56vw,230px)!important;padding:.14em 0 0!important;border-radius:0!important;margin-top:30px!important}
+#lock.open #digits,#lock.open p.dim{display:none!important}
+#lock.open #lockK{font-family:'Playfair Display',Georgia,serif!important;font-weight:900!important;font-size:clamp(2.6rem,11vw,4.6rem)!important;color:#f6ead6!important;text-shadow:0 0 22px rgba(246,220,156,.45),0 4px 14px rgba(0,0,0,.5)!important;animation:famIn 1s both}
 </style>
 </head>
 <body>
@@ -1324,7 +1363,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
   <svg class="w2" viewBox="0 0 1200 200" preserveAspectRatio="none"><path fill="#0e2a63" d="M0 120 Q100 95 200 120 T400 120 T600 120 T800 120 T1000 120 T1200 120 V200 H0Z"/></svg>
 </div>
 
-<section id="lock" class="screen">
+<section id="lock" class="screen"><div class="lockSky" id="lockSky"></div><img class="lkFl a" src="art/fl-tl.webp" alt=""><img class="lkFl b" src="art/fl-br.webp" alt="">
   <svg class="lighthouse" viewBox="0 0 70 120" aria-hidden="true">
     <g class="beam"><path d="M35 22 L140 2 L140 42Z" fill="rgba(246,220,156,.18)"/><path d="M35 22 L-70 2 L-70 42Z" fill="rgba(246,220,156,.18)"/></g>
     <path d="M26 30 H44 L49 116 H21Z" fill="#f3f6fb"/><path d="M24 58 H46 L47 72 H23Z M22 92 H48 L49 104 H21Z" fill="#d2475a"/>
@@ -1385,7 +1424,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 /* ================= LANGUAGES ================= */
 const I18N = {
   en: {
-    lock_k:"The ship hasn't left the harbor yet", lock_sub:"Sets sail at 12:00 AM · German time", lock_now:"It's time, Captain", unlock:"It's midnight. Come aboard.",
+    lock_k:"The ship hasn't left the harbor yet", lock_sub:"Sets sail at 12:00 AM · German time", lock_now:"It's time, Captain", unlock:"Come aboard",
     with_love:"With love,", guess:"Guess what?", forcap:"for Captain Berkay", openit:"Open it", open:"Open the treasure", age1:"YOU'RE {a} NOW", age2:"NOT <s>{f}</s>!", cont:"Continue",
     cap_k:"Alone on the open ocean", cap_t:"Captain {n}", cap_p:"One ship. One ocean. No crew. Somewhere out there are the treasures of your life: everything you did, everything you love, every place you've been. Sail out and bring them home.", helm:"Take the helm",
     chart:"Sea chart · one day at sea", next:"Next: {p}", done_all:"Voyage complete", sail:"Set sail", sail_again:"Sail again", legend:"✕ = done · red ring = next<br>tap a finished stop to play it again",
@@ -1423,7 +1462,7 @@ const I18N = {
     i6:"The stars are drawing something for you tonight. Connect them one by one, and the greatest treasure will rise from the sea."
   },
   tr: {
-    lock_k:"Gemi henüz limandan ayrılmadı", lock_sub:"Gece 00:00'da yola çıkıyor · Almanya saati", lock_now:"Vakit geldi, Kaptan", unlock:"Gece yarısı oldu. Gemiye gel.",
+    lock_k:"Gemi henüz limandan ayrılmadı", lock_sub:"Gece 00:00'da yola çıkıyor · Almanya saati", lock_now:"Vakit geldi, Kaptan", unlock:"Gemiye gel",
     with_love:"Sevgiyle,", guess:"Bil bakalım ne oldu?", forcap:"Kaptan Berkay için", openit:"Aç", open:"Hazineyi aç", age1:"ARTIK {a} YAŞINDASIN", age2:"<s>{f}</s> DEĞİL!", cont:"Devam",
     cap_k:"Açık okyanusta tek başına", cap_t:"Kaptan {n}", cap_p:"Bir gemi. Bir okyanus. Mürettebat yok. Bir yerlerde hayatının hazineleri seni bekliyor: yaptığın her şey, sevdiğin her şey, gittiğin her yer. Yelken aç ve hepsini eve getir.", helm:"Dümene geç",
     chart:"Deniz haritası · denizde bir gün", next:"Sıradaki: {p}", done_all:"Yolculuk tamamlandı", sail:"Yelken aç", sail_again:"Yeniden yola çık", legend:"✕ = bitti · kırmızı halka = sıradaki<br>tekrar oynamak için biten bir durağa dokun",
@@ -1461,7 +1500,7 @@ const I18N = {
     i6:"Yıldızlar bu gece senin için bir şey çiziyor. Onları tek tek birleştir, en büyük hazine denizden yükselecek."
   },
   de: {
-    lock_k:"Das Schiff hat den Hafen noch nicht verlassen", lock_sub:"Legt um 0:00 Uhr ab · deutsche Zeit", lock_now:"Es ist so weit, Kapitän", unlock:"Es ist Mitternacht. Komm an Bord.",
+    lock_k:"Das Schiff hat den Hafen noch nicht verlassen", lock_sub:"Legt um 0:00 Uhr ab · deutsche Zeit", lock_now:"Es ist so weit, Kapitän", unlock:"Komm an Bord",
     with_love:"In Liebe,", guess:"Rate mal!", forcap:"für Kapitän Berkay", openit:"Öffnen", open:"Öffne den Schatz", age1:"DU BIST JETZT {a}", age2:"NICHT <s>{f}</s>!", cont:"Weiter",
     cap_k:"Allein auf dem offenen Ozean", cap_t:"Kapitän {n}", cap_p:"Ein Schiff. Ein Ozean. Keine Crew. Irgendwo da draußen liegen die Schätze deines Lebens: alles, was du geschafft hast, alles, was du liebst, jeder Ort, an dem du warst. Stich in See und bring sie nach Hause.", helm:"Übernimm das Steuer",
     chart:"Seekarte · ein Tag auf See", next:"Nächster Halt: {p}", done_all:"Reise abgeschlossen", sail:"Leinen los", sail_again:"Noch einmal segeln", legend:"✕ = geschafft · roter Ring = als Nächstes<br>tippe auf einen geschafften Halt, um ihn nochmal zu spielen",
@@ -1584,11 +1623,11 @@ function show(id){ if (id !== "room" && ROOMSEA) ROOMSEA(); document.querySelect
   $("#artBack").classList.remove("dim"); $("#artBack").classList.toggle("soft", id === "room" && $("#room").classList.contains("soft"));
   document.querySelectorAll("#artBack img").forEach(im => im.classList.toggle("on", im.dataset.k === AK));
   artFx(AK); $("#introBg").style.display = intro ? "" : "none";
-  const bgMode = (id === "guess" || id === "age") ? "sea" : "beach";
+  const bgMode = (id === "guess" || id === "age" || id === "lock") ? "sea" : "beach";
   if (intro && bgStop && BGMODE !== bgMode){ bgStop(); bgStop = null; }
   if (intro && !bgStop && bgMode === "sea"){ BGMODE = "sea"; bgStop = sceneCanvas($("#introBg"), (ctx, W, H, tt) => { const P = { ...skyP(SIDE.night), cloud: 0 }; if (P.moon) P.moon = { x: .78, y: .18, r: Math.min(W, H) * .05 }; const hy = H * .6; drawSky(ctx, W, hy, tt, P); drawMoonPath(ctx, W, H, hy, tt, P); drawSea(ctx, W, H, hy, tt, P, 0, 6); drawGlitter(ctx, W, H, hy, tt, P); }); }
   if (intro && !bgStop){ BGMODE = "beach"; bgStop = sceneCanvas($("#introBg"), (ctx, W, H, tt) => { const hy = H * .52; const SP = { ...skyP(SIDE.night), cloud: 0 }; if (SP.moon) SP.moon = { x: .72, y: .32, r: Math.min(W, H) * .07 }; drawSky(ctx, W, hy, tt, SP); drawMoonPath(ctx, W, H, hy, tt, SP); drawSea(ctx, W, H, hy, tt, SP, 0, 6); drawGlitter(ctx, W, H * .8, hy, tt, SP); drawBeach(ctx, W, H, tt, SP); }); }
-  if (!intro && bgStop){ bgStop(); bgStop = null; } }
+  if (!intro && bgStop){ bgStop(); bgStop = null; } if (id === "lock") setTimeout(() => dispatchEvent(new Event("resize")), 30); }
 let bgStop = null, BGMODE = "", ROOMSEA = null, fxAlive = 0, ROOM_ART = null;
 function artFx(kind){
   const c = $("#artFx"); if (!c) return; const ctx = c.getContext("2d"), id = ++fxAlive;
@@ -1700,11 +1739,34 @@ const left = () => T - new Date();
 const pad2 = n => String(n).padStart(2, "0");
 function tick(){
   const l = left();
-  if (l <= 0){ $("#digits").innerHTML = "00<span>:</span>00<span>:</span>00"; $("#unlockBtn").hidden = false; $("#lockK").textContent = t("lock_now"); clearInterval(cdTimer); sfx("horn"); return; }
+  if (l <= 0){ $("#digits").innerHTML = ""; $("#lock").classList.add("open"); $("#unlockBtn").hidden = false; $("#lockK").textContent = t("lock_now"); clearInterval(cdTimer); sfx("horn"); return; }
   const s = Math.floor(l / 1000);
-  $("#digits").innerHTML = `${pad2(Math.floor(s / 3600))}<span>:</span>${pad2(Math.floor(s % 3600 / 60))}<span>:</span>${pad2(s % 60)}`;
+  const LB = ({ tr: ["saat", "dakika", "saniye"], de: ["Stunden", "Minuten", "Sekunden"] })[LANG] || ["hours", "minutes", "seconds"];
+  const v = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(pad2);
+  $("#digits").innerHTML = v.map((x, k) => `<b class="dT"><i>${x}</i><small>${LB[k]}</small></b>`).join(`<span class="dS">:</span>`);
 }
 $("#unlockBtn").onclick = () => show("guess");
+const LKST = Array.from({ length: 40 }, () => [Math.random(), Math.random(), Math.random()]);
+(() => { const el = $("#lockSky"); if (!el || typeof sceneCanvas !== "function") return; let fall = [], nf = 1;
+  setTimeout(() => sceneCanvas(el, (ctx, W, H, tt, dt) => { ctx.clearRect(0, 0, W, H); if ((nf -= dt) <= 0){ nf = rand(.5, 1.3); fall.push({ x: rand(.05, .8) * W, y: rand(.02, .4) * H, l: 1, v: rand(380, 560) }); }
+    for (const f of fall){ f.l -= dt * 1.1; f.x += f.v * dt; f.y += f.v * .38 * dt; const a2 = Math.max(0, f.l), lg = ctx.createLinearGradient(f.x, f.y, f.x - 120, f.y - 46); lg.addColorStop(0, `rgba(255,246,216,${a2})`); lg.addColorStop(1, "rgba(255,246,216,0)"); ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - 120, f.y - 46); ctx.stroke(); glow(ctx, f.x, f.y, 9, `rgba(255,246,216,${a2 * .8})`); }
+    fall = fall.filter(f => f.l > 0);
+    // pier
+    { const ph = W < 760, bx = W * (ph ? .5 : .5), by = H, ty = H * (ph ? .72 : .7), bw = W * (ph ? .62 : .3), tw2 = W * (ph ? .16 : .08);
+      const L = t => [bx - bw / 2 + (bw - tw2) / 2 * t, by + (ty - by) * t], R = t => [bx + bw / 2 - (bw - tw2) / 2 * t, by + (ty - by) * t];
+      ctx.fillStyle = "#1a0f08"; for (let t = .1; t <= 1; t += .18){ const [lx, ly] = L(t), [rx] = R(t), pw = 6 * (1 - t * .7), phh = 34 * (1 - t * .7); ctx.fillRect(lx - pw, ly - 2, pw, phh); ctx.fillRect(rx, ly - 2, pw, phh); }
+      const g = ctx.createLinearGradient(0, ty, 0, by); g.addColorStop(0, "#3b2414"); g.addColorStop(1, "#7a5232"); ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(...L(0)); ctx.lineTo(...L(1)); ctx.lineTo(...R(1)); ctx.lineTo(...R(0)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(20,10,4,.55)"; ctx.lineWidth = 1; for (let t = 0; t <= 1; t += .045){ const tt2 = Math.pow(t, 1.6); ctx.beginPath(); ctx.moveTo(...L(tt2)); ctx.lineTo(...R(tt2)); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(255,220,170,.12)"; ctx.beginPath(); ctx.moveTo(...L(0)); ctx.lineTo(...L(1)); ctx.moveTo(...R(0)); ctx.lineTo(...R(1)); ctx.stroke();
+      // posts with rope + lanterns
+      for (const [sd, t] of [[-1, .15], [1, .15], [-1, .62], [1, .62], [-1, 1], [1, 1]]){ const [x, y] = sd < 0 ? L(t) : R(t), sc = 1 - t * .65, h = 46 * sc, w = 7 * sc;
+        ctx.fillStyle = "#24150b"; ctx.fillRect(x - w / 2, y - h, w, h); ctx.fillStyle = "#3d2616"; ctx.fillRect(x - w / 2, y - h, w, 3 * sc);
+        if (t === .62 || t === .15){ const lx = x, ly = y - h - 9 * sc, fl = .85 + Math.sin(tt * 5 + x) * .15; glow(ctx, lx, ly, 34 * sc, `rgba(255,200,120,${.35 * fl})`); ctx.fillStyle = "#1a1208"; ctx.fillRect(lx - 4.5 * sc, ly - 7 * sc, 9 * sc, 14 * sc); ctx.fillStyle = `rgba(255,214,140,${fl})`; ctx.fillRect(lx - 3 * sc, ly - 5 * sc, 6 * sc, 10 * sc); } }
+      ctx.strokeStyle = "rgba(200,164,106,.7)"; ctx.lineWidth = 1.4; for (const sd of [-1, 1]){ const A = sd < 0 ? L : R, [x1, y1] = A(.15), [x2, y2] = A(.62), [x3, y3] = A(1); ctx.beginPath(); ctx.moveTo(x1, y1 - 40); ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - 14, x2, y2 - 26); ctx.quadraticCurveTo((x2 + x3) / 2, (y2 + y3) / 2 - 10, x3, y3 - 16); ctx.stroke(); }
+      const ly2 = ty + 6; ctx.fillStyle = "rgba(255,200,120,.06)"; ctx.fillRect(bx - tw2, ly2, tw2 * 2, 4); }
+    for (let k = 0; k < 40; k++){ const sr = LKST[k], x = sr[0] * W, y = H * (.03 + sr[1] * .52), tw = .5 + Math.sin(tt * (1.4 + sr[2]) + k * 1.9) * .5, r = 1.4 + sr[2] * 2.6; glow(ctx, x, y, r * 3.5, `rgba(255,236,190,${.35 * tw})`); ctx.fillStyle = `rgba(255,250,235,${.55 + .45 * tw})`; starP(ctx, x, y, r, tt * .2 + k); ctx.fill(); }
+  }), 0); })();
 
 /* ================= DRAWING KIT ================= */
 function hex(h){ const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
