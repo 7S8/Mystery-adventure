@@ -966,6 +966,8 @@ body:has(#modal.open[data-tod="midmorning"])::after,body:has(#room.active .gover
 body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(ellipse at center,transparent 65%,rgba(0,3,12,.18))!important}
 #roomSea{position:fixed!important;inset:0!important}
 #rHint:empty{display:none!important}
+#room:has(.gwrap:not(.desk):not(.bFull)) #rHint{font-size:.82rem!important;padding:5px 14px!important}
+@media (max-width:759px){#room:has(.gwrap:not(.desk):not(.bFull)) #rHint{left:auto!important;right:10px!important;transform:none!important;max-width:58vw!important;bottom:calc(150px + env(safe-area-inset-bottom))!important;text-align:right}}
 </style>
 </head>
 <body>
@@ -2210,7 +2212,7 @@ function hookGame(i, a, done){
 
 /* ---------- GAME 4: spyglass (find the islands) ---------- */
 function spyGame(i, a, done){
-  const n = a.items.length; score(`0 / ${n}`); hint("");
+  const n = a.items.length; score(`0 / ${n}`); hint("h_spy");
   gameFrame(i, g => {
     const { ctx } = g, P = skyP(SIDE.lagoon);
     const xs = a.items.map((_, k) => k).sort(() => Math.random() - .5), Z0 = 3.2;
