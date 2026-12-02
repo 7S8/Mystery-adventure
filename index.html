@@ -1448,6 +1448,11 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 #modal[data-tod="day"] .anav span,#modal[data-tod="morning"] .anav span{color:#fffaf0!important;text-shadow:0 1px 8px rgba(20,41,90,.45)!important}
 #modal[data-tod="day"] .anav button,#modal[data-tod="morning"] .anav button{background:radial-gradient(circle at 35% 30%,#ffffff,#f3ead8)!important;color:#14295a!important;box-shadow:0 0 0 2px #e0b860,0 4px 10px rgba(20,41,90,.2)!important}
 #modal[data-tod="day"] .anav span,#modal[data-tod="morning"] .anav span{color:#14295a!important;text-shadow:0 1px 8px rgba(255,255,255,.7)!important}
+#modal{justify-content:safe center!important;align-items:safe center!important;overflow-y:auto!important}
+#modal .bp .bpPh img{max-height:min(34vh,300px)!important;width:100%;object-fit:cover!important}
+#modal .bp{max-height:none}
+#modal .bp{flex-shrink:0!important}
+#modal .mcard > *{flex-shrink:0}
 </style>
 </head>
 <body>
