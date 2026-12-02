@@ -965,6 +965,7 @@ body:has(#modal.open[data-tod="midmorning"])::after,body:has(#room.active .gover
 #cleared[data-tod="morning"] h2,#cleared[data-tod="sunset"] h2{text-shadow:0 3px 14px rgba(20,30,70,.45)!important}
 body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(ellipse at center,transparent 65%,rgba(0,3,12,.18))!important}
 #roomSea{position:fixed!important;inset:0!important}
+#rHint:empty{display:none!important}
 </style>
 </head>
 <body>
@@ -2209,7 +2210,7 @@ function hookGame(i, a, done){
 
 /* ---------- GAME 4: spyglass (find the islands) ---------- */
 function spyGame(i, a, done){
-  const n = a.items.length; score(`0 / ${n}`); hint("h_spy");
+  const n = a.items.length; score(`0 / ${n}`); hint("");
   gameFrame(i, g => {
     const { ctx } = g, P = skyP(SIDE.lagoon);
     const xs = a.items.map((_, k) => k).sort(() => Math.random() - .5), Z0 = 3.2;
@@ -2217,19 +2218,24 @@ function spyGame(i, a, done){
     const mv = e => { const p = local(g, e); S.lx = p.x; S.ly = p.y; };
     on(g.wrap, "pointermove", mv); on(g.wrap, "pointerdown", mv);
     roomKeys = (e, d) => { S.keys[e.key] = d; if (d && e.key.startsWith("Arrow")) e.preventDefault(); };
-    const island = (o, W, hy) => {
-      const x = o.sx, w = o.wpx, h = w * .32; if (x < -w || x > W + w) return;
-      ctx.fillStyle = "rgba(120,220,225,.35)"; ctx.beginPath(); ctx.ellipse(x, hy + 1, w * .75, h * .3, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = "#c9b27a"; ctx.beginPath(); ctx.ellipse(x, hy, w * .55, h, 0, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = "#3a7d55"; ctx.beginPath(); ctx.ellipse(x - w * .08, hy - h * .2, w * .38, h * .8, 0, Math.PI, 0); ctx.fill();
-      if (o.palm){ ctx.strokeStyle = "#5b4630"; ctx.lineWidth = Math.max(1, w * .03); ctx.beginPath(); ctx.moveTo(x + w * .15, hy - h * .3); ctx.quadraticCurveTo(x + w * .2, hy - h * 1.6, x + w * .1, hy - h * 2.4); ctx.stroke();
-        ctx.strokeStyle = "#2f6b45"; ctx.lineWidth = Math.max(1, w * .035); for (let k = 0; k < 5; k++){ const ang = -Math.PI / 2 + (k - 2) * .7; ctx.beginPath(); ctx.moveTo(x + w * .1, hy - h * 2.4); ctx.quadraticCurveTo(x + w * .1 + Math.cos(ang) * w * .2, hy - h * 2.6 + Math.sin(ang) * w * .1, x + w * .1 + Math.cos(ang) * w * .3, hy - h * 2.2 + Math.sin(ang) * w * .06 + w * .08); ctx.stroke(); } }
-      ctx.strokeStyle = "#f3f6fb"; ctx.lineWidth = Math.max(.8, w * .018); ctx.beginPath(); ctx.moveTo(x - w * .25, hy - h * .5); ctx.lineTo(x - w * .25, hy - h * 2); ctx.stroke();
-      ctx.fillStyle = o.it.kind === "dream" ? "#e0b860" : "#7fd6ae"; ctx.beginPath(); ctx.moveTo(x - w * .25, hy - h * 2); ctx.lineTo(x - w * .25 + w * .2, hy - h * 1.75); ctx.lineTo(x - w * .25, hy - h * 1.5); ctx.fill();
-      if (o.found){ ctx.fillStyle = "#f6dc9c"; ctx.beginPath(); const yy = hy - h * 3.2; ctx.moveTo(x, yy - 5); ctx.lineTo(x + 4, yy); ctx.lineTo(x, yy + 5); ctx.lineTo(x - 4, yy); ctx.fill(); }
+    const island = (o, W, hy) => { const tt = performance.now() / 1000;
+      const x = o.sx, w = o.wpx * 1.15, h = w * .3; if (x < -w || x > W + w) return;
+      ctx.fillStyle = "rgba(140,230,225,.45)"; ctx.beginPath(); ctx.ellipse(x, hy + 1.5, w * .85, h * .32, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = Math.max(1, w * .015); ctx.beginPath(); ctx.ellipse(x, hy + 1, w * .66, h * .16, 0, 0, Math.PI); ctx.stroke();
+      const sg = ctx.createLinearGradient(0, hy - h, 0, hy); sg.addColorStop(0, "#f1dca4"); sg.addColorStop(1, "#d2b277"); ctx.fillStyle = sg; ctx.beginPath(); ctx.ellipse(x, hy, w * .58, h, 0, Math.PI, 0); ctx.fill();
+      const gg = ctx.createLinearGradient(0, hy - h * 1.3, 0, hy); gg.addColorStop(0, "#5fae6e"); gg.addColorStop(1, "#2f7a4d"); ctx.fillStyle = gg; ctx.beginPath(); ctx.ellipse(x - w * .1, hy - h * .15, w * .36, h * .9, 0, Math.PI, 0); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + w * .18, hy - h * .05, w * .2, h * .55, 0, Math.PI, 0); ctx.fill();
+      const palm = (px, ph, lean) => { ctx.strokeStyle = "#7a5a38"; ctx.lineWidth = Math.max(1.2, w * .035); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(px, hy - h * .3); ctx.quadraticCurveTo(px + lean * w * .12, hy - ph * .55, px + lean * w * .08, hy - ph); ctx.stroke();
+        const tx = px + lean * w * .08, ty = hy - ph; ctx.strokeStyle = "#2f8a52"; ctx.lineWidth = Math.max(1.2, w * .04); for (let k = 0; k < 6; k++){ const ang = -Math.PI / 2 + (k - 2.5) * .62 + Math.sin(tt * 1.3 + k + x) * .05; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(tx + Math.cos(ang) * w * .2, ty + Math.sin(ang) * w * .12 - w * .03, tx + Math.cos(ang) * w * .3, ty + Math.sin(ang) * w * .1 + w * .07); ctx.stroke(); }
+        ctx.fillStyle = "#6b4a24"; ctx.beginPath(); ctx.arc(tx - w * .015, ty + w * .02, w * .018, 0, 7); ctx.arc(tx + w * .02, ty + w * .025, w * .018, 0, 7); ctx.fill(); };
+      if (o.palm){ palm(x + w * .12, h * 2.6, 1); palm(x - w * .02, h * 2.1, -1); }
+      ctx.strokeStyle = "#f3f6fb"; ctx.lineWidth = Math.max(.8, w * .018); ctx.beginPath(); ctx.moveTo(x - w * .3, hy - h * .5); ctx.lineTo(x - w * .3, hy - h * 2.2); ctx.stroke();
+      const fw = Math.sin(tt * 4 + x) * w * .02; ctx.fillStyle = o.it.kind === "dream" ? "#e0b860" : "#3b6fd8"; ctx.beginPath(); ctx.moveTo(x - w * .3, hy - h * 2.2); ctx.quadraticCurveTo(x - w * .2, hy - h * 2.05 + fw, x - w * .08, hy - h * 1.95); ctx.lineTo(x - w * .3, hy - h * 1.7); ctx.fill();
+      if (o.found){ ctx.fillStyle = "#f6dc9c"; ctx.beginPath(); const yy = hy - h * 3.4; ctx.moveTo(x, yy - 6); ctx.lineTo(x + 5, yy); ctx.lineTo(x, yy + 6); ctx.lineTo(x - 5, yy); ctx.fill(); }
     };
     const scene = (W, H, tt) => {
-      const hy = H * .46; S.hy = hy; drawSky(ctx, W, hy, tt, P);
+      const hy = H * .46; S.hy = hy; const td = todKey(); const SP2 = td === "night" ? P : { ...P, ...dayAt(todPh()), cloud: 0 }; delete SP2.sun; delete SP2.moon; drawSky(ctx, W, hy, tt, SP2);
+      if (td !== "night"){ const sx2 = W * .8, sy2 = hy * .28, sr = Math.min(W, H) * .05; const sg = ctx.createRadialGradient(sx2, sy2, 0, sx2, sy2, sr * 5); sg.addColorStop(0, "rgba(255,246,214,.9)"); sg.addColorStop(.2, "rgba(255,236,190,.45)"); sg.addColorStop(1, "rgba(255,236,190,0)"); ctx.fillStyle = sg; ctx.fillRect(sx2 - sr * 5, sy2 - sr * 5, sr * 10, sr * 10); ctx.fillStyle = "#fff6dc"; ctx.beginPath(); ctx.arc(sx2, sy2, sr, 0, 7); ctx.fill(); }
+      ctx.save(); ctx.translate(0, hy * .38); drawTodSky(ctx, W, hy * .62, tt, td, null); ctx.restore();
       ctx.fillStyle = "rgba(220,235,250,.25)"; ctx.fillRect(0, hy - 8, W, 8);
       for (const o of S.isl) island(o, W, hy);
       ctx.fillStyle = "rgba(240,248,255,.55)"; ctx.beginPath(); const sb = ((tt * .01) % 1) * W; ctx.moveTo(sb, hy); ctx.lineTo(sb + 4, hy - 10); ctx.lineTo(sb + 7, hy); ctx.fill();
@@ -2249,12 +2255,14 @@ function spyGame(i, a, done){
           reveal(o.it, `${labelOf(i)} · ${k}/${n}`, () => { S.busy = false; score(`${k} / ${n}`); if (k >= n) done(); }); }
       }
       scene(W, H, tt);
-      ctx.fillStyle = "rgba(3,8,22,.42)"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(3,8,22,.16)"; ctx.fillRect(0, 0, W, H);
       ctx.save(); ctx.beginPath(); ctx.arc(S.lx, S.ly, R, 0, 7); ctx.clip();
       ctx.translate(S.lx, S.ly); ctx.scale(Z, Z); ctx.translate(-S.lx, -S.ly); scene(W, H, tt); ctx.restore();
       const vg = ctx.createRadialGradient(S.lx, S.ly, R * .6, S.lx, S.ly, R); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); ctx.fillStyle = vg; ctx.beginPath(); ctx.arc(S.lx, S.ly, R, 0, 7); ctx.fill();
       const rg = ctx.createLinearGradient(S.lx - R, S.ly - R, S.lx + R, S.ly + R); rg.addColorStop(0, "#f6dc9c"); rg.addColorStop(.5, "#9c7322"); rg.addColorStop(1, "#e0b860");
       ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 16; ctx.strokeStyle = "#3d2a0e"; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(S.lx, S.ly, R + 8, 0, 7); ctx.stroke(); ctx.restore(); ctx.strokeStyle = rg; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(S.lx, S.ly, R + 8, 0, 7); ctx.stroke(); ctx.strokeStyle = "rgba(255,243,200,.7)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(S.lx, S.ly, R + 3.5, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(S.lx, S.ly, R + 12.5, 0, 7); ctx.stroke();
+      { const gl = ctx.createLinearGradient(S.lx - R, S.ly - R, S.lx, S.ly); gl.addColorStop(0, "rgba(255,255,255,.28)"); gl.addColorStop(.5, "rgba(255,255,255,0)"); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(S.lx, S.ly, R, Math.PI * .95, Math.PI * 1.75); ctx.arc(S.lx - R * .1, S.ly - R * .1, R * .78, Math.PI * 1.75, Math.PI * .95, true); ctx.fill();
+        ctx.strokeStyle = "rgba(90,60,20,.6)"; ctx.lineWidth = 1.2; for (let q = 0; q < 36; q++){ const a2 = q / 36 * 6.283; ctx.beginPath(); ctx.moveTo(S.lx + Math.cos(a2) * (R + 4.5), S.ly + Math.sin(a2) * (R + 4.5)); ctx.lineTo(S.lx + Math.cos(a2) * (R + (q % 3 ? 7 : 10)), S.ly + Math.sin(a2) * (R + (q % 3 ? 7 : 10))); ctx.stroke(); } }
       ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(S.lx - R * .15, S.ly); ctx.lineTo(S.lx + R * .15, S.ly); ctx.moveTo(S.lx, S.ly - R * .15); ctx.lineTo(S.lx, S.ly + R * .15); ctx.stroke();
       if (S.focus > 0){ ctx.strokeStyle = "#7fd6ae"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(S.lx, S.ly, R + 12, -Math.PI / 2, -Math.PI / 2 + S.focus * 6.283); ctx.stroke();
         ctx.fillStyle = "#7fd6ae"; ctx.font = "700 11px 'Space Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(t("focus"), S.lx, S.ly + R + 28); ctx.textAlign = "left"; }
