@@ -1256,6 +1256,56 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 .stk.achT img{width:62%!important;margin:1px auto 2px!important}
 .stk.achT .atTop{font-size:9px!important;line-height:1!important}
 .stk.achT small{margin-top:1px!important}
+
+/* family sticker */
+.stk.famS{width:clamp(110px,30vw,150px);padding:0!important;background:none!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.stk.famS .fsF{padding:7px;border-radius:50% 50% 8px 8px / 38% 38% 8px 8px;background:conic-gradient(from 30deg,#f6e2a8,#b8893a,#fbefc6,#a87a2e,#f2d48a,#b8893a,#f6e2a8);box-shadow:inset 0 0 0 1.5px #7a5418,0 0 18px rgba(246,220,156,.45)}
+.stk.famS .fsP{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:62% 40%;border-radius:50% 50% 4px 4px / 36% 36% 4px 4px;box-shadow:0 0 0 2px #fffaf0,0 0 0 3.5px #c9a04a}
+.stk.famS b{display:block;width:max-content;margin:-14px auto 0;position:relative;z-index:2;padding:2px 16px 4px;background:#fffaf0;border-radius:999px;box-shadow:0 0 0 1.5px #c9a04a,0 3px 6px rgba(0,0,0,.35);font:400 1.5rem/1 'Pinyon Script',cursive;color:#14295a}
+.stk.famS .fsL{position:absolute;width:52%;pointer-events:none;z-index:3}
+.stk.famS .fsL.a{left:-18%;top:-10%}
+.stk.famS .fsL.b{right:-18%;bottom:6%}
+.stk.famS .fsH{position:absolute;right:6%;top:4%;z-index:3;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e26a7c,#9c2338);color:#ffd9de;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+/* record sleeves */
+.stk.song.sleeve{aspect-ratio:auto!important;width:clamp(104px,28vw,140px)!important;padding-right:14%!important}
+.stk.song.sleeve .vin{position:absolute!important;right:0;top:6%;width:80%!important;height:auto!important;aspect-ratio:1}
+.stk.song.sleeve .lab{width:38%!important;height:38%!important;background:radial-gradient(circle,#0d0d12 0 9%,#f2b98f 10%)!important;box-shadow:0 0 0 2px #fffaf0 inset!important}
+.stk.song.sleeve .slv{position:relative;z-index:2;aspect-ratio:1;background:linear-gradient(160deg,#24438a,#14295a 70%);border-radius:4px;box-shadow:inset 0 0 0 4px #14295a,inset 0 0 0 5px #e0b860,2px 3px 8px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 8px}
+.stk.song.sleeve .slv small{font:700 6.5px/1 'Space Mono',monospace;letter-spacing:.14em;color:#e0b860;margin-bottom:6px}
+.stk.song.sleeve .slv b{font:700 italic 12px/1.1 'Playfair Display',Georgia,serif;color:#f6ead6}
+.stk.song.sleeve .slv em{font:400 13px/1.1 'Pinyon Script',cursive;font-style:normal;color:#f2b98f;margin-top:4px}
+.stk.song.sleeve .slvN{position:absolute;right:6px;bottom:5px;font-style:normal;font-size:11px;color:#e0b860}
+.stk.song.sleeve .snote{display:none}
+.stk.song.sleeve.playing .vin{animation:spinV 3s linear infinite}
+@media (min-width:760px){.stk.song.sleeve .slv b{font-size:14px}.stk.song.sleeve .slv em{font-size:15px}}
+/* finale title in script, stop label in script */
+#rBody:has(#board) > .big{font-family:'Pinyon Script',cursive!important;font-weight:400!important;font-size:clamp(3rem,13vw,5.2rem)!important;line-height:1!important;text-shadow:0 0 20px rgba(246,220,156,.7),0 3px 10px rgba(0,0,0,.5)!important;margin:10px 0 4px!important}
+#room .rhud #rNum{font-family:'Pinyon Script',cursive!important;text-transform:none!important;letter-spacing:0!important;color:#8fb4ff!important;font-weight:400!important}
+.stk.song.sleeve{padding:0 16% 0 0!important;width:clamp(100px,27vw,132px)!important}
+.stk.song.sleeve .slv{padding:6px 5px!important;overflow:hidden}
+.stk.song.sleeve .slv small{font-size:5.5px!important;letter-spacing:.08em!important;margin-bottom:4px!important;white-space:nowrap}
+.stk.song.sleeve .slv b{font-size:10px!important;line-height:1.1!important}
+.stk.song.sleeve .slv em{font-size:11px!important;margin-top:2px!important}
+.stk.song.sleeve .vin{width:78%!important;top:11%!important}
+@media (min-width:760px){.stk.song.sleeve .slv b{font-size:13px!important}.stk.song.sleeve .slv em{font-size:14px!important}.stk.song.sleeve .slv small{font-size:7px!important}}
+#room #again.bBtn{white-space:nowrap!important;padding:0 0 .1em!important;width:min(70vw,280px)!important;font-size:clamp(.85rem,3.6vw,1.05rem)!important}
+
+/* nicer vinyl records */
+.stk.song.vin2 .vin{background:repeating-radial-gradient(circle,#15151b 0 1.4px,#22222b 1.4px 2.6px)!important;box-shadow:inset 0 0 0 3px #0b0b10,inset 0 0 0 5px #1d1d25,0 0 0 2px rgba(224,184,96,.55)!important}
+.stk.song.vin2 .shine{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 8%,rgba(255,255,255,.16) 12%,transparent 18% 50%,rgba(255,255,255,.12) 62%,transparent 68%);pointer-events:none}
+.stk.song.vin2 .vin::after{display:none}
+.stk.song.vin2 .lab{width:58%!important;height:58%!important;background:radial-gradient(circle,#0b0b10 0 4.5%,#e0b860 5% 6.5%,transparent 7%),radial-gradient(circle at 50% 40%,#24438a,#14295a 75%)!important;box-shadow:0 0 0 2px #e0b860,0 0 0 3.5px #14295a,inset 0 0 0 3px rgba(224,184,96,.6)!important;padding:6%!important;gap:1px}
+.stk.song.vin2 .lab small{font:700 clamp(4px,1.1vw,6px)/1 'Space Mono',monospace;letter-spacing:.1em;color:#e0b860;margin-bottom:2px}
+.stk.song.vin2 .lab b{color:#f6ead6!important;font:700 italic clamp(.42rem,1.7vw,.62rem)/1.1 'Playfair Display',Georgia,serif!important;margin-bottom:6%}
+.stk.song.vin2 .lab em{color:#f2b98f!important;font:400 clamp(.5rem,2vw,.75rem)/1 'Pinyon Script',cursive!important}
+.stk.song.vin2 .vfl{position:absolute;left:-10%;bottom:-6%;width:46%;pointer-events:none;transform:scaleY(-1) rotate(10deg);z-index:2}
+.stk.song.vin2 .snote{background:linear-gradient(#f2b98f,#d9906a)!important;color:#14295a!important;font-size:.6rem!important;padding-left:2px;box-shadow:0 0 0 2px #fffaf0,0 2px 5px rgba(0,0,0,.4)!important}
+.stk.song.vin2.playing .snote{content:"";}
+@media (min-width:760px){.stk.song.vin2 .lab b{font-size:.72rem!important}.stk.song.vin2 .lab em{font-size:.85rem!important}.stk.song.vin2 .lab small{font-size:6px}}
+.stk.song.vin2 .lab{background:radial-gradient(circle,#0b0b10 0 3.5%,#e0b860 4% 5%,transparent 5.5%),radial-gradient(circle at 50% 40%,#fbf3e2,#f1e2c4 75%)!important;box-shadow:0 0 0 2px #e0b860,0 0 0 3.5px #14295a,inset 0 0 0 2.5px #14295a,inset 0 0 0 4px #e0b860!important;padding:8%!important;justify-content:center}
+.stk.song.vin2 .lab b{color:#14295a!important;margin-bottom:12%!important;font-size:clamp(.45rem,1.8vw,.62rem)!important;line-height:1.05!important}
+.stk.song.vin2 .lab em{color:#c0572f!important;font-size:clamp(.55rem,2.2vw,.8rem)!important;line-height:1!important}
+.stk.song.vin2 .vfl{width:38%!important;left:-6%!important;bottom:-4%!important}
 </style>
 </head>
 <body>
@@ -3107,6 +3157,7 @@ function buildBoard(el){
     if (it.style === "diecut"){ st.push({ html: `<div class="stk diecut" data-img="${esc(src)}" data-z="${esc(pick(it.text))}"><div class="blob"><img src="${esc(src)}" alt="" draggable="false"></div><i class="hrt"></i><span>${esc(pick(it.text))}</span></div>` }); continue; }
     if (it.style === "postage"){ st.push({ html: `<div class="stk postage" data-img="${esc(src)}" data-z="${esc(pick(it.text))}"><div class="perf"><div class="pin2"><img src="${esc(src)}" alt="" draggable="false"><b>XXII</b></div><span>${esc(pick(it.text).toLocaleUpperCase(LANG === "tr" ? "tr" : "en"))}</span><small>BERKAY · POST</small></div></div>` }); continue; }
     if (it.style === "movie"){ st.push({ html: `<div class="stk movie" data-img="${esc(src)}" data-z="${esc(pick(it.text))}"><i class="tape" style="--tr:-6deg"></i><div class="reel"><img src="${esc(src)}" alt="" draggable="false"></div><span>★ ${t("fav_film")} ★</span></div>` }); continue; }
+    if (it.style === "family"){ st.push({ html: `<div class="stk famS" data-img="${esc(src)}" data-z="${esc(pick(it.text))}"><div class="fsF"><img class="fsP" src="${esc(src)}" alt="" draggable="false"></div><b>${esc(pick(it.text))}</b><img class="fsL a" src="art/fl-tl.webp" alt="" draggable="false"><img class="fsL b" src="art/fl-br.webp" alt="" draggable="false"><i class="fsH">♥</i></div>` }); continue; }
     st.push({ html: src ? `<div class="stk photo" data-img="${esc(src)}" data-z="${esc(pick(it.text))}">${pin()}<img src="${esc(src)}" alt="" draggable="false"><span>${esc(pick(it.text))}</span></div>` : note(pick(it.text), nk++) });
   }
   // the letters
@@ -3114,7 +3165,7 @@ function buildBoard(el){
     const lt = (full, ttl, sig) => `<div class="stk letter mini" data-z="${esc(full)}"><img class="lfl" src="art/fl-tl.webp" alt="" draggable="false"><b>${esc(ttl)}</b><span>${esc(short(full))}</span>${sig ? `<em>— ${esc(sig)}</em>` : ""}<i class="seal">♥</i></div>`;
     st.push({ html: lt(pick(CONFIG.heartbreak1.text), L1, "") }); st.push({ html: lt(pick(CONFIG.wish.wish), L2, CONFIG.from) }); }
 
-  SONGS.forEach((sg, k) => st.push({ html: `<div class="stk song" data-song="${k}"><div class="vin"><i class="lab"><b>${esc(sg.t)}</b><em>${esc(sg.a)}</em></i></div><span class="snote">♪</span></div>` }));
+  SONGS.forEach((sg, k) => st.push({ html: `<div class="stk song vin2" data-song="${k}"><div class="vin"><i class="lab"><b>${esc(sg.t)}</b><em>${esc(sg.a)}</em></i><i class="shine"></i></div><img class="vfl" src="art/fl-tl.webp" alt="" draggable="false"><span class="snote">▶</span></div>` }));
   // little decorations
   const deco = [`<svg viewBox="0 0 40 40"><circle cx="20" cy="8" r="4" fill="none" stroke="#0c2350" stroke-width="3"/><path d="M20 12 V34 M10 20 H30 M8 26 Q20 40 32 26" fill="none" stroke="#0c2350" stroke-width="3" stroke-linecap="round"/></svg>`,
     `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="none" stroke="#8a5a2b" stroke-width="4"/><g stroke="#8a5a2b" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(k => `<line x1="${20 + Math.cos(k * .785) * 5}" y1="${20 + Math.sin(k * .785) * 5}" x2="${20 + Math.cos(k * .785) * 18}" y2="${20 + Math.sin(k * .785) * 18}"/>`).join("")}</g></svg>`,
