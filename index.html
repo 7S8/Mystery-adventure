@@ -1345,6 +1345,8 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 #lock #unlockBtn{animation:bob 2.6s ease-in-out infinite!important;opacity:1!important;font-size:clamp(1rem,4.4vw,1.3rem)!important;text-transform:none!important;letter-spacing:0!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important;width:min(56vw,230px)!important;padding:.14em 0 0!important;border-radius:0!important;margin-top:30px!important}
 #lock.open #digits,#lock.open p.dim{display:none!important}
 #lock.open #lockK{font-family:'Playfair Display',Georgia,serif!important;font-weight:900!important;font-size:clamp(2.6rem,11vw,4.6rem)!important;color:#f6ead6!important;text-shadow:0 0 22px rgba(246,220,156,.45),0 4px 14px rgba(0,0,0,.5)!important;animation:famIn 1s both}
+#lock .lkSub{display:none}
+#lock.open .lkSub{display:block;font:400 clamp(1.5rem,6vw,2.2rem)/1.2 'Pinyon Script',cursive;color:#8fb4ff;text-shadow:0 2px 12px rgba(80,120,220,.45);margin:4px auto 0;max-width:90vw;text-align:center;animation:famIn 1.2s .4s both}
 </style>
 </head>
 <body>
@@ -1372,6 +1374,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
   <div class="kicker" id="lockK" data-t="lock_k"></div>
   <div class="digits" id="digits">00<span>:</span>00<span>:</span>00</div>
   <p class="dim" style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;line-height:1.8" data-t="lock_sub"></p>
+  <div class="lkSub" id="lkSub"></div>
   <button class="cta" id="unlockBtn" hidden data-t="unlock"></button>
 </section>
 
@@ -1739,7 +1742,7 @@ const left = () => T - new Date();
 const pad2 = n => String(n).padStart(2, "0");
 function tick(){
   const l = left();
-  if (l <= 0){ $("#digits").innerHTML = ""; $("#lock").classList.add("open"); $("#unlockBtn").hidden = false; $("#lockK").textContent = t("lock_now"); clearInterval(cdTimer); sfx("horn"); return; }
+  if (l <= 0){ $("#digits").innerHTML = ""; $("#lock").classList.add("open"); $("#lkSub").innerHTML = ({ tr: "Deniz seni çağırıyor<br>yolculuğun başlıyor", de: "Das Meer ruft dich<br>deine Reise beginnt" })[LANG] || "The sea is calling you<br>your voyage begins"; $("#unlockBtn").hidden = false; $("#lockK").textContent = t("lock_now"); clearInterval(cdTimer); sfx("horn"); return; }
   const s = Math.floor(l / 1000);
   const LB = ({ tr: ["saat", "dakika", "saniye"], de: ["Stunden", "Minuten", "Sekunden"] })[LANG] || ["hours", "minutes", "seconds"];
   const v = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(pad2);
