@@ -989,6 +989,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 .stk.song .lab em{font:700 clamp(.36rem,1.4vw,.5rem)/1.1 'Cormorant Garamond',Georgia,serif;font-style:normal;color:#3b6fd8;margin-top:2px}
 .stk.song .snote{position:absolute;right:-4px;top:-6px;width:26px;height:26px;border-radius:50%;background:#3b6fd8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;box-shadow:0 2px 5px rgba(0,0,0,.4)}
 .stk.song.playing .vin{animation:spinV 3s linear infinite}@keyframes spinV{to{transform:rotate(360deg)}}
+#nextSong{font-size:.9rem;color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -997,7 +998,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
   <filter id="ink1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="2" result="w"/><feDisplacementMap in="c" in2="w" scale="1.4"/></filter>
   <filter id="ink2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="21" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="1" seed="9" result="w"/><feDisplacementMap in="c" in2="w" scale="1"/></filter>
 </defs></svg>
-<div class="corner"><span id="langs" style="display:flex;gap:6px"></span><button id="skyBtn" aria-label="Time of day" aria-haspopup="true">☀</button><button id="mute" aria-label="Sound">♪</button></div>
+<div class="corner"><span id="langs" style="display:flex;gap:6px"></span><button id="skyBtn" aria-label="Time of day" aria-haspopup="true">☀</button><button id="mute" aria-label="Sound">♪</button><button id="nextSong" aria-label="Next song">⏭</button></div>
 <div id="skyMenu" hidden></div>
 
 <div id="introBg" aria-hidden="true"></div>
@@ -1240,6 +1241,7 @@ function playSong(k){ SONG = (k + SONGS.length) % SONGS.length; MUS.src = SONGS[
 let MUSIC_ON = false;
 MUS.addEventListener("ended", () => playSong(SONG + 1));
 addEventListener("pointerdown", () => { if (!MUSIC_ON && !MUTED){ MUSIC_ON = true; playSong(0); } }, { once: false, capture: true });
+$("#nextSong").onclick = e => { e.stopPropagation(); MUSIC_ON = true; playSong(SONG + 1); };
 $("#mute").onclick = e => { e.stopPropagation(); if (MUS.paused){ MUTED = false; if (SONG < 0) playSong(0); else MUS.play().catch(() => {}); $("#mute").textContent = "♪"; } else { MUS.pause(); MUTED = true; $("#mute").textContent = "×"; } };
 
 function show(id){ if (id !== "room" && ROOMSEA) ROOMSEA(); document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); $("#" + id).classList.add("active"); $("#" + id).scrollTop = 0; if (id !== "captain") stopCap(); if (id !== "age" && ageStop){ ageStop(); ageStop = null; }
