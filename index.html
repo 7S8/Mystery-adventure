@@ -968,6 +968,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 #rHint:empty{display:none!important}
 #room:has(.gwrap:not(.desk):not(.bFull)) #rHint{font-size:.82rem!important;padding:5px 14px!important}
 @media (max-width:759px){#room:has(.gwrap:not(.desk):not(.bFull)) #rHint{bottom:calc(22vh + 12px + env(safe-area-inset-bottom))!important;white-space:nowrap;max-width:none!important}}
+#rHint{transition:opacity .6s}#rHint.gone{opacity:0!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1856,7 +1857,10 @@ addEventListener("keydown", e => { if (roomKeys && !MODAL) roomKeys(e, true); })
 addEventListener("keyup", e => { if (roomKeys) roomKeys(e, false); });
 const score = s => $("#rScore").textContent = s;
 let HINT = "", CUR = 0, CLEARED = -1;
-const hint = k => { HINT = k; $("#rHint").textContent = k ? t(k) : ""; };
+const hint = k => { if (!k) $("#rHint").classList.remove("gone"); HINT = k; $("#rHint").textContent = k ? t(k) : ""; };
+const hintGone = () => { const h = $("#rHint"); if (h && h.textContent && !document.querySelector("#room .gover")) h.classList.add("gone"); };
+addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#room .gwrap")) hintGone(); }, true);
+addEventListener("keydown", e => { if ($("#room").classList.contains("active") && /^(Arrow|Space| |Enter)/.test(e.key)) hintGone(); }, true);
 const labelOf = i => t("l" + i);
 function openRoom(i){
   clean(); MODAL = false; $("#modal").classList.remove("open"); sfx("horn"); const s = STOPS[i];
