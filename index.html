@@ -1472,6 +1472,8 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 @media (min-width:760px){.stk.herb .hl small{font-size:.85rem!important}.stk.herb .hl span{font-size:.88rem!important}}
 .stk.herb .hl span{font-size:.62rem!important}
 @media (min-width:760px){.stk.herb .hl span{font-size:.8rem!important}}
+#lock .lkMus{position:relative;z-index:3;margin-top:18px;font:400 1.35rem/1 'Pinyon Script',cursive;color:#8fb4ff;text-shadow:0 2px 10px rgba(80,120,220,.45);transition:opacity .8s;animation:famP 2.4s ease-in-out infinite}
+#lock .lkMus.gone{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1500,6 +1502,7 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
   <div class="digits" id="digits">00<span>:</span>00<span>:</span>00</div>
   <p class="dim" style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;line-height:1.8" data-t="lock_sub"></p>
   <div class="lkSub" id="lkSub"></div>
+  <div class="lkMus" id="lkMus"></div>
   <button class="cta" id="unlockBtn" hidden data-t="unlock"></button>
   <button id="cdSkip" hidden>Skip countdown (test)</button>
 </section>
@@ -1713,8 +1716,8 @@ function sfx(k){
 $("#skyBtn").onclick = e => { e.stopPropagation(); const m = $("#skyMenu"); m.hidden = !m.hidden; if (!m.hidden) skyMenu(); };
 addEventListener("click", e => { if (!e.target.closest("#skyMenu")) $("#skyMenu").hidden = true; });
 const SONGS = [
-  { src: "music/s1.mp3", t: "Unutama Beni", a: "Esmeray" },
   { src: "music/s2.mp3", t: "Gençlik Başımda Duman", a: "Güzin ile Baha" },
+  { src: "music/s1.mp3", t: "Unutama Beni", a: "Esmeray" },
   { src: "music/s3.mp3", t: "Stronger Than Me", a: "Amy Winehouse" },
   { src: "music/s4.mp3", t: "What Is It About Men", a: "Amy Winehouse" },
   { src: "music/s5.mp3", t: "Paparazzi", a: "Lady Gaga" },
@@ -1741,7 +1744,11 @@ function renderPlayer(){ const p = $("#player"); if (!p || p.hidden) return; con
   p.querySelectorAll("[data-s]").forEach(b => b.onclick = e => { e.stopPropagation(); MUSIC_ON = true; playSong(+b.dataset.s); setTimeout(renderPlayer, 60); }); }
 ["play", "pause", "timeupdate"].forEach(ev => MUS.addEventListener(ev, () => { if (ev === "timeupdate"){ const b = document.querySelector("#player .plBar i"); if (b && MUS.duration) b.style.width = (MUS.currentTime / MUS.duration * 100) + "%"; } else { renderPlayer(); $("#mute").textContent = MUS.paused ? "♪" : "♫"; } }));
 addEventListener("click", e => { const p = $("#player"); if (p && !p.hidden && !e.target.closest("#player") && !e.target.closest("#mute")) p.hidden = true; });
-addEventListener("pointerdown", () => { if (!MUSIC_ON && !MUTED){ MUSIC_ON = true; playSong(0); } }, { once: false, capture: true });
+const startMus = () => { if (!MUSIC_ON && !MUTED){ MUSIC_ON = true; playSong(0); } };
+addEventListener("pointerdown", startMus, { capture: true }); addEventListener("keydown", startMus, { capture: true }); addEventListener("touchstart", startMus, { capture: true, passive: true });
+setTimeout(() => { if (MUSIC_ON) return; SONG = 0; MUS.src = SONGS[0].src; MUS.play().then(() => { MUSIC_ON = true; MUTED = false; }).catch(() => { SONG = -1; }); }, 400);
+{ const h = document.getElementById("lkMus"); if (h) h.textContent = "♪ " + (({ tr: "müzik için dokun", de: "für Musik tippen" })[LANG] || "tap anywhere for music"); }
+MUS.addEventListener("playing", () => { const h = document.getElementById("lkMus"); if (h) h.classList.add("gone"); });
 let PL_T = null; const plIdle = () => { clearTimeout(PL_T); PL_T = setTimeout(() => { const p = $("#player"); if (p) p.hidden = true; }, 5000); };
 $("#mute").onclick = e => { e.stopPropagation(); const p = $("#player"); p.hidden = !p.hidden; if (!p.hidden){ $("#skyMenu").hidden = true; renderPlayer(); plIdle(); } };
 $("#player").addEventListener("pointerdown", plIdle);
