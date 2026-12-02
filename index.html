@@ -1474,6 +1474,13 @@ body:has(#cleared.on:not([data-tod="night"]))::after{background:radial-gradient(
 @media (min-width:760px){.stk.herb .hl span{font-size:.8rem!important}}
 #lock .lkMus{position:relative;z-index:3;margin-top:18px;font:400 1.35rem/1 'Pinyon Script',cursive;color:#8fb4ff;text-shadow:0 2px 10px rgba(80,120,220,.45);transition:opacity .8s;animation:famP 2.4s ease-in-out infinite}
 #lock .lkMus.gone{opacity:0;pointer-events:none}
+#musGate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#1b3576,#08142f 70%,#040b22);transition:opacity .8s}
+#musGate[hidden]{display:none}#musGate.gone{opacity:0;pointer-events:none}
+#musGate .mgIn{text-align:center;padding:20px}
+#musGate .mgK{font:400 clamp(1.5rem,6vw,2.2rem)/1 'Pinyon Script',cursive;color:#8fb4ff;text-shadow:0 2px 12px rgba(80,120,220,.45)}
+#musGate .mgT{font:900 clamp(2.2rem,9vw,4rem)/1.1 'Playfair Display',Georgia,serif;color:#f6ead6;text-shadow:0 0 22px rgba(246,220,156,.35);margin:10px 0 30px}
+#musGate .mgB{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:min(60vw,240px);aspect-ratio:640/344;background:url(art/sign-blank.webp) center/contain no-repeat;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));font:900 clamp(1rem,4.2vw,1.25rem)/1 'Playfair Display',Georgia,serif;color:#14295a;padding-top:.14em;animation:bob 2.6s ease-in-out infinite}
+#lock .lkMus{display:none!important}
 </style>
 </head>
 <body>
@@ -1746,7 +1753,10 @@ function renderPlayer(){ const p = $("#player"); if (!p || p.hidden) return; con
 addEventListener("click", e => { const p = $("#player"); if (p && !p.hidden && !e.target.closest("#player") && !e.target.closest("#mute")) p.hidden = true; });
 const startMus = () => { if (!MUSIC_ON && !MUTED){ MUSIC_ON = true; playSong(0); } };
 addEventListener("pointerdown", startMus, { capture: true }); addEventListener("keydown", startMus, { capture: true }); addEventListener("touchstart", startMus, { capture: true, passive: true });
-setTimeout(() => { if (MUSIC_ON) return; SONG = 0; MUS.src = SONGS[0].src; MUS.play().then(() => { MUSIC_ON = true; MUTED = false; }).catch(() => { SONG = -1; }); }, 400);
+{ const gate = document.createElement("div"); gate.id = "musGate"; gate.innerHTML = `<div class="mgIn"><div class="mgK">${({ tr: "Kaptan Berkay için", de: "Für Kapitän Berkay" })[LANG] || "For Captain Berkay"}</div><div class="mgT">${({ tr: "Yolculuk başlıyor", de: "Die Reise beginnt" })[LANG] || "Your voyage awaits"}</div><button class="mgB">${({ tr: "Dokun ve başla", de: "Tippen & starten" })[LANG] || "Tap to begin"}</button></div>`; gate.hidden = true; document.body.appendChild(gate);
+  const go = () => { gate.classList.add("gone"); setTimeout(() => gate.remove(), 900); };
+  gate.addEventListener("pointerdown", () => { startMus(); go(); });
+  SONG = 0; MUS.src = SONGS[0].src; MUS.play().then(() => { MUSIC_ON = true; MUTED = false; gate.remove(); }).catch(() => { SONG = -1; gate.hidden = false; }); }
 { const h = document.getElementById("lkMus"); if (h) h.textContent = "♪ " + (({ tr: "müzik için dokun", de: "für Musik tippen" })[LANG] || "tap anywhere for music"); }
 MUS.addEventListener("playing", () => { const h = document.getElementById("lkMus"); if (h) h.classList.add("gone"); });
 let PL_T = null; const plIdle = () => { clearTimeout(PL_T); PL_T = setTimeout(() => { const p = $("#player"); if (p) p.hidden = true; }, 5000); };
